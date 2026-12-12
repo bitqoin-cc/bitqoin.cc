@@ -17,7 +17,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/logo_4c9b0c78.png" />
 
     <!-- Fonts: Space Grotesk (UI) & JetBrains Mono (Addresses / Cryptographic Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -118,15 +118,15 @@
       }
 
       /* ==========================================================================
-         1. Compact Transparent Three.js 3D Bank Vault Emblem (Home View Only)
-         Door physically swings open on hover/focus; click launches wallet flow
+         1. Sealed Three.js 3D Steel Bank Vault Emblem (Home View Only)
+         Fortified 4-sided locking bars with smooth mouse-tracking 3D tilt
          ========================================================================== */
       .vault-emblem {
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        margin: 24px 0;
+        margin: 18px 0 20px;
         padding: 4px 10px;
         border: 0;
         background: transparent;
@@ -141,7 +141,7 @@
       }
 
       .vault-emblem:active {
-        transform: scale(0.98);
+        transform: scale(0.985);
       }
 
       .vault-emblem:focus-visible {
@@ -151,53 +151,21 @@
       }
 
       .vault-glow {
-        position: absolute;
-        inset: -18px -32px;
-        border-radius: 50%;
-        pointer-events: none;
-        background: radial-gradient(
-          ellipse at 50% 50%,
-          rgba(0, 240, 255, 0.34) 0%,
-          rgba(0, 240, 255, 0.12) 44%,
-          rgba(0, 240, 255, 0) 74%
-        );
-        filter: blur(18px);
-        opacity: 0.24;
-        transform: scale(0.88);
-        transition:
-          opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
-          transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
-          filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .vault-emblem:hover .vault-glow,
-      .vault-emblem:focus-visible .vault-glow {
-        opacity: 0.92;
-        transform: scale(1.12);
-        filter: blur(22px);
+        display: none;
       }
 
       .vault-3d-mount {
         position: relative;
         z-index: 1;
-        width: clamp(160px, 48vw, 210px);
-        height: clamp(88px, 13.5dvh, 115px);
+        width: clamp(190px, 54vw, 244px);
+        height: clamp(128px, 18.5dvh, 158px);
         display: block;
-        opacity: 0;
-        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
-        transition:
-          opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
-          filter 380ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity: 1;
+        filter: contrast(1.06);
       }
 
       .vault-3d-mount.is-ready {
-        opacity: 0.56;
-      }
-
-      .vault-emblem:hover .vault-3d-mount.is-ready,
-      .vault-emblem:focus-visible .vault-3d-mount.is-ready {
         opacity: 1;
-        filter: drop-shadow(0 12px 26px rgba(0, 240, 255, 0.22));
       }
 
       .vault-3d-mount canvas {
@@ -252,6 +220,16 @@
 
       .brand-trigger:active {
         transform: scale(0.97);
+      }
+
+      .brand-trigger,
+      .brand-trigger:focus,
+      .brand-trigger:focus-visible,
+      .brand-trigger:active {
+        border: 0;
+        outline: none;
+        box-shadow: none;
+        background: transparent;
       }
 
       .brand-trigger img {
@@ -547,6 +525,44 @@
         box-shadow:
           0 1px 0 #00b8c4,
           0 0 16px rgba(0, 240, 255, 0.35);
+      }
+
+      /* Home Primary CTA ("Get My First Wallet →"): Vibrant Cyan Default -> Metallic Silver Hover */
+      #btn-get-wallet {
+        border-color: #00f0ff;
+        background: linear-gradient(180deg, #24f4ff 0%, #00f0ff 55%, #00c8d8 100%);
+        color: #000000;
+        text-decoration: none;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          0 4px 0 #009fb0,
+          0 0 26px rgba(0, 240, 255, 0.4);
+      }
+
+      #btn-get-wallet::before {
+        background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 55%, #94a3b8 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        opacity: 0;
+      }
+
+      #btn-get-wallet:hover {
+        color: #000000;
+        border-color: #cbd5e1;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.75),
+          0 4px 0 #64748b,
+          0 0 24px rgba(203, 213, 225, 0.32);
+      }
+
+      #btn-get-wallet:hover::before {
+        opacity: 1;
+      }
+
+      #btn-get-wallet:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 1px 0 #64748b,
+          0 0 16px rgba(203, 213, 225, 0.25);
       }
 
       .cta-arrow {
@@ -2566,8 +2582,8 @@
         }
 
         .vault-3d-mount {
-          width: 210px;
-          height: 115px;
+          width: 244px;
+          height: 158px;
         }
 
         #center-stage {
@@ -2719,32 +2735,18 @@
         }
 
         .vault-emblem {
-          margin: 22px 0 24px;
-          padding: 6px 12px;
-        }
-
-        .vault-glow {
-          inset: -20px -28px;
-          opacity: 0.62;
-          transform: scale(1.04);
-          filter: blur(20px);
-          background: radial-gradient(
-            ellipse at 50% 50%,
-            rgba(0, 240, 255, 0.44) 0%,
-            rgba(0, 240, 255, 0.18) 46%,
-            rgba(0, 240, 255, 0) 76%
-          );
+          margin: 20px 0 22px;
+          padding: 4px 10px;
         }
 
         .vault-3d-mount {
-          width: clamp(220px, 66vw, 270px);
-          height: clamp(124px, 20dvh, 152px);
+          width: clamp(228px, 68vw, 276px);
+          height: clamp(148px, 23dvh, 178px);
         }
 
         .vault-3d-mount.is-ready {
-          opacity: 0.96;
-          filter: brightness(1.24) contrast(1.06) drop-shadow(0 0 18px rgba(0, 240, 255, 0.34))
-            drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+          opacity: 1;
+          filter: brightness(1.12) contrast(1.08);
         }
       }
 
@@ -2771,14 +2773,19 @@
           aria-label="Bitqoin Home"
         >
           <img
-            src="logo.png"
+            src="/assets/aistudio/logo_4c9b0c78.png"
             alt="Bitqoin"
             style="height:26px;width:auto;"
           />
           <span>Bitqoin</span>
         </button>
 
-        <a href="https://wallet.bitqoin.cc" class="header-unlock-link">
+        <a
+          href="https://wallet.bitqoin.cc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-unlock-link"
+        >
           <span class="unlock-label-mobile">Unlock Wallet →</span>
           <span class="unlock-label-desktop">Unlock Existing Wallet →</span>
         </a>
@@ -2818,10 +2825,16 @@
             <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"></div>
           </button>
 
-          <button type="button" id="btn-get-wallet" class="cta-primary">
+          <a
+            href="https://wallet.bitqoin.cc"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="btn-get-wallet"
+            class="cta-primary"
+          >
             <span>Get My First Wallet</span>
             <span class="cta-arrow" aria-hidden="true">→</span>
-          </button>
+          </a>
 
           <p class="trust-strip">
             <span class="trust-item">100% Client-Side</span>
@@ -4669,11 +4682,11 @@
 
       /**
        * Dual Flow for Primary Home CTA:
-       * 1. Open wallet.html in a new tab
+       * 1. Open https://wallet.bitqoin.cc in a new tab
        * 2. Immediately switch #center-stage in the current tab to #view-post-wallet
        */
       function handleGetWalletClick() {
-        window.open("wallet.html", "_blank", "noopener,noreferrer");
+        window.open("https://wallet.bitqoin.cc", "_blank", "noopener,noreferrer");
         showView("view-post-wallet");
       }
 
@@ -4695,7 +4708,9 @@
 
         var getWalletBtn = document.getElementById("btn-get-wallet");
         if (getWalletBtn) {
-          getWalletBtn.addEventListener("click", handleGetWalletClick);
+          getWalletBtn.addEventListener("click", function () {
+            showView("view-post-wallet");
+          });
         }
 
         var vaultEmblemBtn = document.getElementById("btn-vault-emblem");
@@ -7685,7 +7700,7 @@
       });
     </script>
 
-    <!-- Three.js Transparent 3D Bank Vault (Strictly Scoped to #view-home) -->
+    <!-- Three.js Sealed 3D Steel Bank Vault (Strictly Scoped to #view-home) -->
     <script type="module" vite-ignore>
       import * as THREE from "three";
       import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -7705,7 +7720,7 @@
             const ext = gl.getExtension("WEBGL_debug_renderer_info");
             const rendererName = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "" : "";
             gl.getExtension("WEBGL_lose_context")?.loseContext();
-            return /SwiftShader|llvmpipe|Software|Basic Render Driver/i.test(rendererName);
+            return /SwiftShader|llvmpipe|softpipe|Software|Basic Render Driver/i.test(rendererName);
           } catch {
             return false;
           }
@@ -7737,7 +7752,7 @@
         renderer.setClearColor(0x000000, 0);
         renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
+        renderer.toneMappingExposure = 1.28;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         mount.appendChild(renderer.domElement);
 
@@ -7745,24 +7760,33 @@
         const pmrem = new THREE.PMREMGenerator(renderer);
         const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
         scene.environment = envRT.texture;
-        scene.environmentIntensity = 0.72;
+        scene.environmentIntensity = 0.96;
         pmrem.dispose();
 
-        const camera = new THREE.PerspectiveCamera(32, 210 / 115, 0.1, 40);
-        camera.position.set(-0.34, 0.22, 6.25);
-        camera.lookAt(-0.18, 0.0, 0.0);
+        // True 3D perspective camera framing the full 6-sided vault cube without clipping at +/-72 deg tilt
+        const camera = new THREE.PerspectiveCamera(36, 244 / 158, 0.1, 40);
+        camera.position.set(0, 0, 5.85);
+        camera.lookAt(0, 0, 0);
 
-        // Lighting: cool steel key + rim lighting + interior cyan point light
-        const keyLight = new THREE.DirectionalLight(0xdce8f8, 2.2);
-        keyLight.position.set(3.2, 3.8, 4.8);
+        // High-contrast metallic 3-point + moving specular lighting rig
+        const keyLight = new THREE.DirectionalLight(0xf2f7ff, 2.85);
+        keyLight.position.set(3.4, 3.6, 5.2);
         scene.add(keyLight);
 
-        const rimLight = new THREE.DirectionalLight(0x7dd3fc, 1.45);
-        rimLight.position.set(-4.2, 1.8, -2.5);
+        const rimLight = new THREE.DirectionalLight(0x38e8ff, 2.05);
+        rimLight.position.set(-4.4, 2.0, -2.0);
         scene.add(rimLight);
 
-        const fillLight = new THREE.HemisphereLight(0x94a3b8, 0x090d14, 0.55);
+        const bottomRimLight = new THREE.DirectionalLight(0x94a3b8, 1.1);
+        bottomRimLight.position.set(1.6, -3.8, 2.6);
+        scene.add(bottomRimLight);
+
+        const fillLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.78);
         scene.add(fillLight);
+
+        const specLight = new THREE.PointLight(0xe0f7ff, 2.4, 14, 1.4);
+        specLight.position.set(1.8, 1.6, 4.4);
+        scene.add(specLight);
 
         // Procedural brushed steel bump/roughness texture (zero external 404 assets)
         function createBrushedSteelTexture() {
@@ -7782,8 +7806,8 @@
             const y = Math.random() * 256;
             const x = Math.random() * 256;
             const w = 18 + Math.random() * 90;
-            const bright = Math.random() > 0.5 ? 190 : 72;
-            ctx.fillStyle = `rgba(${bright},${bright},${bright},0.22)`;
+            const bright = Math.random() > 0.5 ? 200 : 70;
+            ctx.fillStyle = `rgba(${bright},${bright},${bright},0.24)`;
             ctx.fillRect(x, y, w, 1);
           }
 
@@ -7795,465 +7819,249 @@
           return tex;
         }
 
-        // Procedural glowing #00F0FF Bitqoin holographic coin emblem
-        function createBitqoinHoloTexture() {
-          const size = 512;
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const cx = size / 2;
-          const cy = size / 2;
-
-          ctx.clearRect(0, 0, size, size);
-
-          // Soft inner cyan radial core glow
-          const radGrad = ctx.createRadialGradient(cx, cy, 12, cx, cy, 224);
-          radGrad.addColorStop(0, "rgba(0, 240, 255, 0.52)");
-          radGrad.addColorStop(0.45, "rgba(0, 240, 255, 0.2)");
-          radGrad.addColorStop(0.78, "rgba(0, 240, 255, 0.06)");
-          radGrad.addColorStop(1, "rgba(0, 240, 255, 0)");
-          ctx.fillStyle = radGrad;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 224, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Outer holographic coin rim
-          ctx.strokeStyle = "rgba(0, 240, 255, 0.95)";
-          ctx.lineWidth = 8;
-          ctx.shadowColor = "#00F0FF";
-          ctx.shadowBlur = 18;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 178, 0, Math.PI * 2);
-          ctx.stroke();
-
-          // Segmented inner precision ring
-          ctx.lineWidth = 3.5;
-          ctx.strokeStyle = "rgba(180, 252, 255, 0.8)";
-          ctx.setLineDash([18, 12]);
-          ctx.beginPath();
-          ctx.arc(cx, cy, 152, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          // Radial tick marks
-          ctx.strokeStyle = "rgba(0, 240, 255, 0.75)";
-          ctx.lineWidth = 3;
-          for (let i = 0; i < 24; i++) {
-            const a = (i / 24) * Math.PI * 2;
-            const r0 = i % 3 === 0 ? 186 : 192;
-            const r1 = 204;
-            ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-            ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-            ctx.stroke();
-          }
-
-          // Crisp Bitqoin emblem (₿)
-          ctx.fillStyle = "#E6FEFF";
-          ctx.shadowColor = "#00F0FF";
-          ctx.shadowBlur = 24;
-          ctx.font = '700 186px "Space Grotesk", sans-serif';
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("₿", cx, cy + 8);
-
-          const tex = new THREE.CanvasTexture(canvas);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = maxAnisotropy;
-          return tex;
-        }
-
         const brushedTex = createBrushedSteelTexture();
-        const holoTex = createBitqoinHoloTexture();
 
-        // Shared metallic PBR materials
+        // Crisp high-contrast metallic PBR materials with clear roughness/metalness separation
         const darkSteelMat = new THREE.MeshStandardMaterial({
-          color: 0x262d38,
+          color: 0x2a3342,
           metalness: 0.9,
-          roughness: 0.34,
+          roughness: 0.36,
           bumpMap: brushedTex,
-          bumpScale: 0.014,
+          bumpScale: 0.015,
           roughnessMap: brushedTex,
         });
 
         const machinedSteelMat = new THREE.MeshStandardMaterial({
-          color: 0x3b4554,
+          color: 0x4b5769,
           metalness: 0.92,
-          roughness: 0.26,
+          roughness: 0.24,
           bumpMap: brushedTex,
           bumpScale: 0.01,
           roughnessMap: brushedTex,
         });
 
         const brightChromeMat = new THREE.MeshStandardMaterial({
-          color: 0x94a3b8,
-          metalness: 0.96,
-          roughness: 0.18,
+          color: 0xcbd5e1,
+          metalness: 0.97,
+          roughness: 0.14,
         });
 
-        const chamberWallMat = new THREE.MeshStandardMaterial({
-          color: 0x0b1018,
-          metalness: 0.82,
-          roughness: 0.42,
-          side: THREE.BackSide,
+        const lockingBarMat = new THREE.MeshStandardMaterial({
+          color: 0xdbe5f1,
+          metalness: 0.98,
+          roughness: 0.12,
         });
 
-        const chamberBackMat = new THREE.MeshStandardMaterial({
-          color: 0x0a1019,
+        const wheelSilverMat = new THREE.MeshStandardMaterial({
+          color: 0xf1f5f9,
+          metalness: 0.93,
+          roughness: 0.14,
+          emissive: 0x38bdf8,
+          emissiveIntensity: 0.08,
+        });
+
+        const collarDarkMat = new THREE.MeshStandardMaterial({
+          color: 0x151b26,
           metalness: 0.85,
-          roughness: 0.38,
+          roughness: 0.46,
         });
 
         const cyanEmissiveMat = new THREE.MeshStandardMaterial({
           color: 0x00f0ff,
           emissive: 0x00f0ff,
-          emissiveIntensity: 1.6,
+          emissiveIntensity: 1.55,
           roughness: 0.2,
           metalness: 0.1,
         });
 
-        // Root group for subtle framing shift & slight 3/4 presentation angle
+        // Root group centered cleanly for wide 3D mouse-tracking tilt across all 6 faces
         const vaultRoot = new THREE.Group();
-        vaultRoot.rotation.y = 0.16;
-        vaultRoot.rotation.x = 0.04;
+        vaultRoot.rotation.order = "YXZ";
         scene.add(vaultRoot);
 
-        // 1. OUTER RIVETED STEEL BULKHEAD (ExtrudeGeometry with circular doorway cutout)
-        const halfW = 1.24;
-        const halfH = 1.24;
-        const cornerR = 0.22;
-        const bulkheadShape = new THREE.Shape();
-        bulkheadShape.moveTo(-halfW + cornerR, -halfH);
-        bulkheadShape.lineTo(halfW - cornerR, -halfH);
-        bulkheadShape.quadraticCurveTo(halfW, -halfH, halfW, -halfH + cornerR);
-        bulkheadShape.lineTo(halfW, halfH - cornerR);
-        bulkheadShape.quadraticCurveTo(halfW, halfH, halfW - cornerR, halfH);
-        bulkheadShape.lineTo(-halfW + cornerR, halfH);
-        bulkheadShape.quadraticCurveTo(-halfW, halfH, -halfW, halfH - cornerR);
-        bulkheadShape.lineTo(-halfW, -halfH + cornerR);
-        bulkheadShape.quadraticCurveTo(-halfW, -halfH, -halfW + cornerR, -halfH);
+        // 1. TRUE 3D ARMORED STEEL VAULT CUBE CHASSIS (1.76 x 1.76 x 1.76, zero protruding side bars)
+        const cubeSize = 1.76;
+        const cubeHalf = cubeSize * 0.5; // 0.88
 
-        const doorwayRadius = 0.92;
-        const doorwayHole = new THREE.Path();
-        doorwayHole.absarc(0, 0, doorwayRadius, 0, Math.PI * 2, true);
-        bulkheadShape.holes.push(doorwayHole);
-
-        const bulkheadGeo = new THREE.ExtrudeGeometry(bulkheadShape, {
-          depth: 0.4,
-          bevelEnabled: true,
-          bevelThickness: 0.048,
-          bevelSize: 0.042,
-          bevelSegments: 3,
-          curveSegments: 48,
-        });
-        bulkheadGeo.translate(0, 0, -0.2);
-
-        const bulkheadMesh = new THREE.Mesh(bulkheadGeo, darkSteelMat);
-        vaultRoot.add(bulkheadMesh);
-
-        // Recessed machined doorway collar ring
-        const collarMesh = new THREE.Mesh(
-          new THREE.TorusGeometry(doorwayRadius + 0.03, 0.042, 16, 64),
-          machinedSteelMat
+        const cubeCore = new THREE.Mesh(
+          new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize),
+          darkSteelMat
         );
-        collarMesh.position.z = 0.24;
-        vaultRoot.add(collarMesh);
+        vaultRoot.add(cubeCore);
 
-        // Perimeter rivets (InstancedMesh)
-        const rivetCoords = [];
-        const edgeOffset = 1.09;
-        const steps = 6;
-        for (let i = 0; i <= steps; i++) {
-          const t = -edgeOffset + (i / steps) * (edgeOffset * 2);
-          rivetCoords.push([t, edgeOffset]);
-          rivetCoords.push([t, -edgeOffset]);
-          if (i > 0 && i < steps) {
-            rivetCoords.push([edgeOffset, t]);
-            rivetCoords.push([-edgeOffset, t]);
+        // 12 precision machined chamfer rails framing every cube edge (catches specular highlights on tilt)
+        const edgeLen = cubeSize - 0.04;
+        const edgeThick = 0.055;
+        const edgeXGeo = new THREE.BoxGeometry(edgeLen, edgeThick, edgeThick);
+        const edgeYGeo = new THREE.BoxGeometry(edgeThick, edgeLen, edgeThick);
+        const edgeZGeo = new THREE.BoxGeometry(edgeThick, edgeThick, edgeLen);
+        const edgePos = cubeHalf - 0.012;
+
+        for (const a of [-edgePos, edgePos]) {
+          for (const b of [-edgePos, edgePos]) {
+            const ex = new THREE.Mesh(edgeXGeo, machinedSteelMat);
+            ex.position.set(0, a, b);
+            vaultRoot.add(ex);
+
+            const ey = new THREE.Mesh(edgeYGeo, machinedSteelMat);
+            ey.position.set(a, 0, b);
+            vaultRoot.add(ey);
+
+            const ez = new THREE.Mesh(edgeZGeo, machinedSteelMat);
+            ez.position.set(a, b, 0);
+            vaultRoot.add(ez);
           }
         }
-        const rivetGeo = new THREE.CylinderGeometry(0.032, 0.038, 0.04, 12);
-        rivetGeo.rotateX(Math.PI / 2);
-        const rivetInst = new THREE.InstancedMesh(rivetGeo, brightChromeMat, rivetCoords.length);
-        const dummy = new THREE.Object3D();
-        for (let i = 0; i < rivetCoords.length; i++) {
-          dummy.position.set(rivetCoords[i][0], rivetCoords[i][1], 0.255);
-          dummy.rotation.set(0, 0, 0);
-          dummy.scale.set(1, 1, 1);
-          dummy.updateMatrix();
-          rivetInst.setMatrixAt(i, dummy.matrix);
+
+        // 8 bright chrome precision corner caps
+        const cornerCapGeo = new THREE.BoxGeometry(0.088, 0.088, 0.088);
+        for (const cx of [-edgePos, edgePos]) {
+          for (const cy of [-edgePos, edgePos]) {
+            for (const cz of [-edgePos, edgePos]) {
+              const corner = new THREE.Mesh(cornerCapGeo, brightChromeMat);
+              corner.position.set(cx, cy, cz);
+              vaultRoot.add(corner);
+            }
+          }
         }
-        rivetInst.instanceMatrix.needsUpdate = true;
-        rivetInst.computeBoundingSphere();
-        vaultRoot.add(rivetInst);
 
-        // Subtle cyan biometric status bar on right bulkhead face
-        const statusLed = new THREE.Mesh(
-          new THREE.BoxGeometry(0.04, 0.26, 0.03),
-          cyanEmissiveMat
-        );
-        statusLed.position.set(1.11, -0.42, 0.25);
-        vaultRoot.add(statusLed);
+        // 2. SHARED GEOMETRIES FOR IDENTICAL SLEEK ROUND VAULT WHEEL LOCK ON ALL 6 CUBE FACES
+        const faceCollarGeo = new THREE.TorusGeometry(0.65, 0.036, 16, 48);
+        const faceDoorGeo = new THREE.CylinderGeometry(0.62, 0.64, 0.085, 48);
+        faceDoorGeo.rotateX(Math.PI / 2);
+        const faceRimGeo = new THREE.TorusGeometry(0.622, 0.028, 16, 48);
+        const faceMidRingGeo = new THREE.TorusGeometry(0.45, 0.024, 14, 48);
+        const faceCyanRingGeo = new THREE.TorusGeometry(0.39, 0.009, 10, 48);
 
-        // 2. RECESSED CIRCULAR CHAMBER BEHIND DOORWAY
-        const chamberDepth = 1.08;
-        const chamberCylinder = new THREE.Mesh(
-          new THREE.CylinderGeometry(doorwayRadius + 0.01, doorwayRadius - 0.03, chamberDepth, 48, 1, true),
-          chamberWallMat
-        );
-        chamberCylinder.rotation.x = Math.PI / 2;
-        chamberCylinder.position.z = -0.34;
-        vaultRoot.add(chamberCylinder);
+        const facePinGeo = new THREE.CylinderGeometry(0.034, 0.034, 0.145, 14);
+        const facePinCollarGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.055, 14);
+        const faceCornerRivetGeo = new THREE.CylinderGeometry(0.028, 0.034, 0.034, 12);
+        faceCornerRivetGeo.rotateX(Math.PI / 2);
 
-        const chamberBack = new THREE.Mesh(
-          new THREE.CircleGeometry(doorwayRadius - 0.02, 48),
-          chamberBackMat
-        );
-        chamberBack.position.z = -0.88;
-        vaultRoot.add(chamberBack);
+        const faceInnerWellGeo = new THREE.CylinderGeometry(0.385, 0.385, 0.022, 48);
+        faceInnerWellGeo.rotateX(Math.PI / 2);
 
-        // Glowing cyan interior chamber ring
-        const innerCyanRing = new THREE.Mesh(
-          new THREE.TorusGeometry(doorwayRadius - 0.04, 0.013, 12, 64),
-          cyanEmissiveMat
-        );
-        innerCyanRing.position.z = -0.05;
-        vaultRoot.add(innerCyanRing);
+        const wheelHubGeo = new THREE.CylinderGeometry(0.115, 0.132, 0.105, 24);
+        wheelHubGeo.rotateX(Math.PI / 2);
+        const wheelCoreGeo = new THREE.CylinderGeometry(0.052, 0.052, 0.122, 18);
+        wheelCoreGeo.rotateX(Math.PI / 2);
+        const wheelRimGeo = new THREE.TorusGeometry(0.305, 0.035, 16, 48);
+        const wheelSpokeGeo = new THREE.CylinderGeometry(0.032, 0.036, 0.31, 16);
+        const wheelGripGeo = new THREE.CylinderGeometry(0.027, 0.022, 0.105, 14);
+        wheelGripGeo.rotateX(Math.PI / 2);
 
-        // 3. GLOWING #00F0FF CYAN HOLOGRAPHIC BITQOIN COIN / ATOM EMBLEM INSIDE CHAMBER
-        const hologramGroup = new THREE.Group();
-        hologramGroup.position.set(0, 0, -0.36);
-        vaultRoot.add(hologramGroup);
+        function buildVaultFaceAssembly() {
+          const face = new THREE.Group();
 
-        const holoCoinMat = new THREE.MeshBasicMaterial({
-          map: holoTex,
-          transparent: true,
-          opacity: 0.92,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        });
-        const holoCoin = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 1.06), holoCoinMat);
-        hologramGroup.add(holoCoin);
+          // Outer recessed doorway collar
+          const collar = new THREE.Mesh(faceCollarGeo, machinedSteelMat);
+          collar.position.z = 0.01;
+          face.add(collar);
 
-        const orbitMat = new THREE.MeshBasicMaterial({
-          color: 0x00f0ff,
-          transparent: true,
-          opacity: 0.72,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        });
+          // Thick circular armored steel door plate
+          const doorPlate = new THREE.Mesh(faceDoorGeo, machinedSteelMat);
+          doorPlate.position.z = 0.038;
+          face.add(doorPlate);
 
-        const orbitRings = [];
-        const orbitConfigs = [
-          { rx: Math.PI * 0.36, ry: 0.25, rz: 0.1, radius: 0.56 },
-          { rx: -Math.PI * 0.34, ry: -0.4, rz: 0.85, radius: 0.61 },
-          { rx: Math.PI * 0.48, ry: 0.75, rz: -0.45, radius: 0.52 },
+          // Beveled chrome door rim
+          const doorRim = new THREE.Mesh(faceRimGeo, brightChromeMat);
+          doorRim.position.z = 0.078;
+          face.add(doorRim);
+
+          // Dark recessed gear ring, high-contrast inner well & crisp cyan security ring
+          const midRing = new THREE.Mesh(faceMidRingGeo, darkSteelMat);
+          midRing.position.z = 0.088;
+          face.add(midRing);
+
+          const innerWell = new THREE.Mesh(faceInnerWellGeo, collarDarkMat);
+          innerWell.position.z = 0.078;
+          face.add(innerWell);
+
+          const cyanRing = new THREE.Mesh(faceCyanRingGeo, cyanEmissiveMat);
+          cyanRing.position.z = 0.092;
+          face.add(cyanRing);
+
+          // 8 radial flush locking pins seated inside the circular door ring
+          for (let i = 0; i < 8; i++) {
+            const angle = (i / 8) * Math.PI * 2 + Math.PI / 8;
+            const pinHolder = new THREE.Group();
+            pinHolder.rotation.z = angle;
+            pinHolder.position.z = 0.042;
+
+            const pin = new THREE.Mesh(facePinGeo, lockingBarMat);
+            pin.position.y = 0.565;
+            pinHolder.add(pin);
+
+            const pinCollar = new THREE.Mesh(facePinCollarGeo, collarDarkMat);
+            pinCollar.position.y = 0.49;
+            pinHolder.add(pinCollar);
+
+            face.add(pinHolder);
+          }
+
+          // 4 precision corner rivets framing the face
+          for (const rx of [-0.71, 0.71]) {
+            for (const ry of [-0.71, 0.71]) {
+              const rivet = new THREE.Mesh(faceCornerRivetGeo, brightChromeMat);
+              rivet.position.set(rx, ry, 0.018);
+              face.add(rivet);
+            }
+          }
+
+          // High-contrast bright metallic silver spoked central vault lock wheel
+          const wheelGroup = new THREE.Group();
+          wheelGroup.position.z = 0.172;
+          face.add(wheelGroup);
+
+          wheelGroup.add(new THREE.Mesh(wheelHubGeo, wheelSilverMat));
+          wheelGroup.add(new THREE.Mesh(wheelCoreGeo, collarDarkMat));
+
+          const wheelRim = new THREE.Mesh(wheelRimGeo, wheelSilverMat);
+          wheelRim.position.z = 0.022;
+          wheelGroup.add(wheelRim);
+
+          for (let i = 0; i < 6; i++) {
+            const angle = (i / 6) * Math.PI * 2;
+            const spokeHolder = new THREE.Group();
+            spokeHolder.rotation.z = angle;
+
+            const spoke = new THREE.Mesh(wheelSpokeGeo, wheelSilverMat);
+            spoke.position.set(0, 0.155, 0.022);
+            spokeHolder.add(spoke);
+
+            const grip = new THREE.Mesh(wheelGripGeo, wheelSilverMat);
+            grip.position.set(0, 0.305, 0.068);
+            spokeHolder.add(grip);
+
+            wheelGroup.add(spokeHolder);
+          }
+
+          return face;
+        }
+
+        // Mount identical round vault wheel lock assemblies on ALL 6 cube faces
+        const faceTransforms = [
+          { pos: [0, 0, cubeHalf], rot: [0, 0, 0] }, // Front (+Z)
+          { pos: [0, 0, -cubeHalf], rot: [0, Math.PI, 0] }, // Back (-Z)
+          { pos: [cubeHalf, 0, 0], rot: [0, Math.PI / 2, 0] }, // Right (+X)
+          { pos: [-cubeHalf, 0, 0], rot: [0, -Math.PI / 2, 0] }, // Left (-X)
+          { pos: [0, cubeHalf, 0], rot: [-Math.PI / 2, 0, 0] }, // Top (+Y)
+          { pos: [0, -cubeHalf, 0], rot: [Math.PI / 2, 0, 0] }, // Bottom (-Y)
         ];
-        for (let i = 0; i < orbitConfigs.length; i++) {
-          const cfg = orbitConfigs[i];
-          const ringGroup = new THREE.Group();
-          ringGroup.rotation.set(cfg.rx, cfg.ry, cfg.rz);
-          const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(cfg.radius, 0.011, 10, 64),
-            orbitMat
-          );
-          ringGroup.add(ring);
 
-          const electron = new THREE.Mesh(
-            new THREE.SphereGeometry(0.032, 10, 10),
-            orbitMat
-          );
-          electron.position.set(cfg.radius, 0, 0);
-          ringGroup.add(electron);
-
-          hologramGroup.add(ringGroup);
-          orbitRings.push(ringGroup);
-        }
-
-        // Cyan PointLight inside chamber illuminates inner steel & swinging door edge
-        const chamberCyanLight = new THREE.PointLight(0x00f0ff, 1.8, 5.2, 1.6);
-        chamberCyanLight.position.set(0, 0, -0.18);
-        vaultRoot.add(chamberCyanLight);
-
-        // 4. HEAVY LEFT-SIDE HINGE BARRELS & DOOR PIVOT
-        const hingeX = -1.01;
-        const hingeZ = 0.29;
-
-        const hingeBarrelGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.34, 18);
-        const hingeMountGeo = new THREE.BoxGeometry(0.18, 0.14, 0.12);
-        for (const hy of [-0.46, 0.46]) {
-          const barrel = new THREE.Mesh(hingeBarrelGeo, machinedSteelMat);
-          barrel.position.set(hingeX, hy, hingeZ);
-          vaultRoot.add(barrel);
-
-          const capTop = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.055, 0.075, 0.05, 16),
-            brightChromeMat
-          );
-          capTop.position.set(hingeX, hy + 0.19, hingeZ);
-          vaultRoot.add(capTop);
-
-          const capBot = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.075, 0.055, 0.05, 16),
-            brightChromeMat
-          );
-          capBot.position.set(hingeX, hy - 0.19, hingeZ);
-          vaultRoot.add(capBot);
-
-          const bracket = new THREE.Mesh(hingeMountGeo, darkSteelMat);
-          bracket.position.set(hingeX - 0.08, hy, hingeZ - 0.06);
-          vaultRoot.add(bracket);
-        }
-
-        // Door Pivot Group positioned at the left hinge axis
-        const doorPivot = new THREE.Group();
-        doorPivot.position.set(hingeX, 0, hingeZ);
-        vaultRoot.add(doorPivot);
-
-        // Door Assembly offset to align concentric with the circular doorway at angle = 0
-        const doorGroup = new THREE.Group();
-        doorGroup.position.set(-hingeX, 0, -0.09);
-        doorPivot.add(doorGroup);
-
-        // Hinge arm bars connecting pivot barrels to the door face
-        const hingeArmGeo = new THREE.BoxGeometry(0.32, 0.12, 0.08);
-        for (const hy of [-0.46, 0.46]) {
-          const arm = new THREE.Mesh(hingeArmGeo, machinedSteelMat);
-          arm.position.set(0.14, hy, 0.01);
-          doorPivot.add(arm);
-        }
-
-        // Inner circular steel plug (seats into doorway)
-        const doorPlug = new THREE.Mesh(
-          new THREE.CylinderGeometry(doorwayRadius - 0.04, doorwayRadius - 0.06, 0.22, 48),
-          darkSteelMat
-        );
-        doorPlug.rotation.x = Math.PI / 2;
-        doorPlug.position.z = -0.14;
-        doorGroup.add(doorPlug);
-
-        // Main thick circular steel vault door front plate
-        const doorFace = new THREE.Mesh(
-          new THREE.CylinderGeometry(doorwayRadius + 0.02, doorwayRadius + 0.04, 0.15, 48),
-          machinedSteelMat
-        );
-        doorFace.rotation.x = Math.PI / 2;
-        doorFace.position.z = 0.02;
-        doorGroup.add(doorFace);
-
-        // Outer beveled chrome door rim
-        const doorRim = new THREE.Mesh(
-          new THREE.TorusGeometry(doorwayRadius + 0.01, 0.036, 16, 64),
-          brightChromeMat
-        );
-        doorRim.position.z = 0.085;
-        doorGroup.add(doorRim);
-
-        // Mid-door recessed gear ring & subtle cyan hairline ring
-        const midRing = new THREE.Mesh(
-          new THREE.TorusGeometry(0.64, 0.03, 14, 48),
-          darkSteelMat
-        );
-        midRing.position.z = 0.105;
-        doorGroup.add(midRing);
-
-        const doorCyanAccent = new THREE.Mesh(
-          new THREE.TorusGeometry(0.56, 0.009, 10, 48),
-          cyanEmissiveMat
-        );
-        doorCyanAccent.position.z = 0.102;
-        doorGroup.add(doorCyanAccent);
-
-        // Interior door-back circuit accent (visible when door swings open)
-        const doorBackAccent = new THREE.Mesh(
-          new THREE.TorusGeometry(0.58, 0.012, 10, 48),
-          cyanEmissiveMat
-        );
-        doorBackAccent.position.z = -0.255;
-        doorGroup.add(doorBackAccent);
-
-        // 8 Radial Retracting Locking Bolts around the door perimeter
-        const boltCount = 8;
-        const bolts = [];
-        const boltGeo = new THREE.CylinderGeometry(0.048, 0.048, 0.26, 16);
-        for (let i = 0; i < boltCount; i++) {
-          const angle = (i / boltCount) * Math.PI * 2 + Math.PI / 8;
-          const boltHolder = new THREE.Group();
-          boltHolder.rotation.z = angle;
-          boltHolder.position.z = 0.01;
-
-          const boltMesh = new THREE.Mesh(boltGeo, brightChromeMat);
-          boltMesh.position.y = 0.86;
-          boltHolder.add(boltMesh);
-
-          const collar = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.068, 0.068, 0.08, 16),
-            darkSteelMat
-          );
-          collar.position.y = 0.72;
-          boltHolder.add(collar);
-
-          doorGroup.add(boltHolder);
-          bolts.push(boltMesh);
-        }
-
-        // 5. METALLIC SPOKED VAULT WHEEL ON FRONT OF DOOR
-        const wheelGroup = new THREE.Group();
-        wheelGroup.position.z = 0.195;
-        doorGroup.add(wheelGroup);
-
-        // Central hub cylinder & dome cap
-        const hub = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.145, 0.165, 0.13, 24),
-          brightChromeMat
-        );
-        hub.rotation.x = Math.PI / 2;
-        wheelGroup.add(hub);
-
-        const hubCore = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.065, 0.065, 0.15, 20),
-          darkSteelMat
-        );
-        hubCore.rotation.x = Math.PI / 2;
-        wheelGroup.add(hubCore);
-
-        // Outer wheel rim
-        const wheelRim = new THREE.Mesh(
-          new THREE.TorusGeometry(0.41, 0.036, 16, 48),
-          brightChromeMat
-        );
-        wheelRim.position.z = 0.03;
-        wheelGroup.add(wheelRim);
-
-        // 6 Radial Spokes + Rim Handle Grips
-        const spokeCount = 6;
-        const spokeGeo = new THREE.CylinderGeometry(0.022, 0.024, 0.42, 12);
-        const gripGeo = new THREE.CylinderGeometry(0.026, 0.02, 0.12, 12);
-        gripGeo.rotateX(Math.PI / 2);
-
-        for (let i = 0; i < spokeCount; i++) {
-          const angle = (i / spokeCount) * Math.PI * 2;
-          const spokeHolder = new THREE.Group();
-          spokeHolder.rotation.z = angle;
-
-          const spoke = new THREE.Mesh(spokeGeo, machinedSteelMat);
-          spoke.position.set(0, 0.21, 0.02);
-          spokeHolder.add(spoke);
-
-          const grip = new THREE.Mesh(gripGeo, brightChromeMat);
-          grip.position.set(0, 0.41, 0.08);
-          spokeHolder.add(grip);
-
-          wheelGroup.add(spokeHolder);
+        for (let i = 0; i < faceTransforms.length; i++) {
+          const ft = faceTransforms[i];
+          const faceAssembly = buildVaultFaceAssembly();
+          faceAssembly.position.set(ft.pos[0], ft.pos[1], ft.pos[2]);
+          faceAssembly.rotation.set(ft.rot[0], ft.rot[1], ft.rot[2]);
+          vaultRoot.add(faceAssembly);
         }
 
         // Sizing helper (zero layout shift, crisp aspect matching #vault-3d-mount)
         function updateSize() {
           const rect = mount.getBoundingClientRect();
-          const w = Math.max(1, Math.round(rect.width || 210));
-          const h = Math.max(1, Math.round(rect.height || 115));
+          const w = Math.max(1, Math.round(rect.width || 244));
+          const h = Math.max(1, Math.round(rect.height || 158));
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
@@ -8267,31 +8075,49 @@
           window.addEventListener("resize", updateSize);
         }
 
-        // Hover / Focus state driving staged wheel-spin -> door-swing kinematics
-        let isHovered = false;
-        trigger.addEventListener("pointerenter", () => {
-          isHovered = true;
-        });
-        trigger.addEventListener("pointerleave", () => {
-          isHovered = false;
-        });
-        trigger.addEventListener("focus", () => {
-          isHovered = true;
-        });
-        trigger.addEventListener("blur", () => {
-          isHovered = false;
-        });
+        // Wide, Weighty Mouse-Tracking 3D Tilt (Desktop Hero/Vault Area)
+        // Shows off left, right, top, and bottom round wheel lock faces smoothly (+/-72 deg Y, +/-68 deg X)
+        const MAX_TILT_Y = THREE.MathUtils.degToRad(72);
+        const MAX_TILT_X = THREE.MathUtils.degToRad(68);
+        const DAMPING = 4.4;
 
-        // Animation state (pre-allocated scalars; zero GC per frame)
-        let wheelAngle = 0;
-        let doorAngle = 0;
-        let holoSpin = 0;
-        let orbitTime = 0;
-        let glowLevel = 0;
-        let rootOffsetX = 0;
+        const isCoarsePointer = Boolean(
+          window.matchMedia && window.matchMedia("(pointer: coarse)").matches
+        );
+        const restRotX = isCoarsePointer ? THREE.MathUtils.degToRad(16) : 0;
+        const restRotY = isCoarsePointer ? THREE.MathUtils.degToRad(-22) : 0;
 
-        const OPEN_WHEEL_RAD = Math.PI; // 180 deg spin
-        const OPEN_DOOR_RAD = -1.83; // ~105 deg outward left swing
+        let targetRotX = restRotX;
+        let targetRotY = restRotY;
+        let currentRotX = restRotX;
+        let currentRotY = restRotY;
+
+        function handleHeroPointerMove(e) {
+          if (prefersReducedMotion || e.pointerType === "touch") return;
+          const heroRect = homeView.getBoundingClientRect();
+          const vaultRect = trigger.getBoundingClientRect();
+          if (heroRect.width < 1 || heroRect.height < 1) return;
+
+          const cx = vaultRect.left + vaultRect.width * 0.5;
+          const cy = vaultRect.top + vaultRect.height * 0.5;
+          const rangeX = Math.max(150, Math.min(heroRect.width * 0.36, 320));
+          const rangeY = Math.max(120, Math.min(heroRect.height * 0.34, 240));
+
+          const nx = THREE.MathUtils.clamp((e.clientX - cx) / rangeX, -1, 1);
+          const ny = THREE.MathUtils.clamp((e.clientY - cy) / rangeY, -1, 1);
+
+          targetRotY = nx * MAX_TILT_Y;
+          targetRotX = ny * MAX_TILT_X;
+        }
+
+        function resetTiltTarget() {
+          targetRotX = restRotX;
+          targetRotY = restRotY;
+        }
+
+        homeView.addEventListener("pointermove", handleHeroPointerMove, { passive: true });
+        homeView.addEventListener("pointerleave", resetTiltTarget);
+        window.addEventListener("blur", resetTiltTarget);
 
         // Strict #view-home & visibility lifecycle scoping
         let isHomeActive = homeView.classList.contains("active");
@@ -8316,84 +8142,53 @@
                 gl.deleteSync(sync);
                 return;
               }
-              const status = gl.clientWaitSync(sync, 0, 0);
-              if (status === gl.TIMEOUT_EXPIRED) {
-                rafId = window.requestAnimationFrame(poll);
+              const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+              if (state === gl.UNSIGNALED) {
+                rafId = window.setTimeout(poll, 5);
               } else {
                 gl.deleteSync(sync);
-                rafId = window.requestAnimationFrame(fn);
+                rafId = window.setTimeout(fn, 80);
               }
             };
-            rafId = window.requestAnimationFrame(poll);
+            rafId = window.setTimeout(poll, 5);
           } else {
-            rafId = window.requestAnimationFrame(fn);
+            rafId = window.setTimeout(fn, 80);
+          }
+        }
+
+        function cancelPendingFrame() {
+          if (rafId !== null) {
+            if (isSoftwareGl) {
+              window.clearTimeout(rafId);
+            } else {
+              window.cancelAnimationFrame(rafId);
+            }
+            rafId = null;
           }
         }
 
         function tick(now) {
           if (!isLoopActive) return;
 
-          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
-          lastTime = now;
+          const ts = typeof now === "number" ? now : performance.now();
+          const dt = Math.min(0.05, Math.max(0.001, (ts - lastTime) * 0.001));
+          lastTime = ts;
 
-          const speedScale = prefersReducedMotion ? 2.8 : 1;
+          const tx = prefersReducedMotion ? restRotX : targetRotX;
+          const ty = prefersReducedMotion ? restRotY : targetRotY;
 
-          // Staged kinematics:
-          // Opening: spin wheel 180° (retract bolts) -> swing door outward ~105°
-          // Closing: swing door shut to 0° -> spin wheel back to 0° (extend bolts)
-          let targetWheel = wheelAngle;
-          let targetDoor = doorAngle;
+          currentRotX = THREE.MathUtils.damp(currentRotX, tx, DAMPING, dt);
+          currentRotY = THREE.MathUtils.damp(currentRotY, ty, DAMPING, dt);
 
-          if (isHovered) {
-            targetWheel = OPEN_WHEEL_RAD;
-            targetDoor = wheelAngle > OPEN_WHEEL_RAD * 0.54 ? OPEN_DOOR_RAD : doorAngle;
-          } else {
-            targetDoor = 0;
-            targetWheel = Math.abs(doorAngle) < 0.09 ? 0 : wheelAngle;
-          }
+          vaultRoot.rotation.x = currentRotX;
+          vaultRoot.rotation.y = currentRotY;
 
-          wheelAngle = THREE.MathUtils.damp(wheelAngle, targetWheel, 10.5 * speedScale, dt);
-          doorAngle = THREE.MathUtils.damp(doorAngle, targetDoor, 6.4 * speedScale, dt);
-
-          const wheelProgress = THREE.MathUtils.clamp(wheelAngle / OPEN_WHEEL_RAD, 0, 1);
-          const doorProgress = THREE.MathUtils.clamp(Math.abs(doorAngle) / Math.abs(OPEN_DOOR_RAD), 0, 1);
-
-          // Apply wheel rotation, bolt retraction, and physical hinge swing
-          wheelGroup.rotation.z = -wheelAngle;
-          doorPivot.rotation.y = doorAngle;
-
-          const boltY = 0.86 - wheelProgress * 0.135;
-          for (let i = 0; i < bolts.length; i++) {
-            bolts[i].position.y = boltY;
-          }
-
-          // Center open door + bulkhead silhouette gracefully as door swings left
-          rootOffsetX = THREE.MathUtils.damp(rootOffsetX, doorProgress * 0.36, 6.0 * speedScale, dt);
-          vaultRoot.position.x = rootOffsetX;
-          vaultRoot.rotation.y = 0.16 + doorProgress * 0.1;
-
-          // Subtle ambient-to-bright lighting ramp & glowing cyan interior reveal
-          const targetGlow = isHovered ? 1 : 0;
-          glowLevel = THREE.MathUtils.damp(glowLevel, targetGlow, 6.0 * speedScale, dt);
-          scene.environmentIntensity = 0.56 + glowLevel * 0.42;
-          chamberCyanLight.intensity = 1.1 + doorProgress * 6.4;
-          cyanEmissiveMat.emissiveIntensity = 1.1 + glowLevel * 1.45;
-
-          // Continuous vertical-axis rotation of holographic Bitqoin emblem & orbitals
-          if (!prefersReducedMotion) {
-            holoSpin += dt * (0.95 + doorProgress * 0.65);
-            orbitTime += dt * 1.25;
-          }
-          hologramGroup.rotation.y = holoSpin;
-          hologramGroup.position.z = -0.36 + doorProgress * 0.34;
-          const holoScale = 0.86 + doorProgress * 0.22;
-          hologramGroup.scale.setScalar(holoScale);
-          holoCoinMat.opacity = 0.35 + doorProgress * 0.63;
-          orbitMat.opacity = 0.25 + doorProgress * 0.6;
-
-          for (let i = 0; i < orbitRings.length; i++) {
-            orbitRings[i].rotation.z += dt * (prefersReducedMotion ? 0 : 0.7 + i * 0.32);
-          }
+          // Subtle specular/metallic lighting shift as the 6-sided cube tilts
+          const normX = currentRotY / MAX_TILT_Y;
+          const normY = currentRotX / MAX_TILT_X;
+          keyLight.position.set(3.4 - normX * 2.4, 3.6 + normY * 2.1, 5.2);
+          rimLight.position.set(-4.4 + normX * 2.1, 2.0 - normY * 1.6, -2.0);
+          specLight.position.set(1.8 + normX * 2.8, 1.6 - normY * 2.4, 4.4);
 
           renderer.render(scene, camera);
           scheduleNext(tick);
@@ -8409,11 +8204,8 @@
             scheduleNext(tick);
           } else if (!shouldRun && isLoopActive) {
             isLoopActive = false;
-            isHovered = false;
-            if (rafId !== null) {
-              window.cancelAnimationFrame(rafId);
-              rafId = null;
-            }
+            resetTiltTarget();
+            cancelPendingFrame();
           }
         }
 
@@ -8428,7 +8220,7 @@
           syncLoopState();
         });
 
-        // Initial render & reveal
+        // Initial crisp render
         renderer.render(scene, camera);
         mount.classList.add("is-ready");
         syncLoopState();
