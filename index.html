@@ -17,7 +17,8 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/assets/aistudio/logo_4c9b0c78.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
 
     <!-- Fonts: Space Grotesk (UI) & JetBrains Mono (Addresses / Cryptographic Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -644,7 +645,8 @@
         align-items: flex-start;
         text-align: left;
         max-width: 760px;
-        padding: 4px 0 20px;
+        flex-shrink: 0;
+        padding: 10px 0 36px;
       }
 
       #center-stage > .view--narrow {
@@ -793,6 +795,398 @@
         width: 100%;
         display: flex;
         align-items: center;
+      }
+
+      /* ==========================================================================
+         Docs (#view-docs), Quantum Threat News (#view-news), Contact (#view-contact),
+         and Mobile Info Links (#view-how)
+         ========================================================================== */
+      .docs-list,
+      .news-list {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .docs-item,
+      .news-item {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .docs-item-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+        margin-bottom: 7px;
+      }
+
+      .docs-item-title-wrap {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .docs-item-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+
+      .docs-item-file {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-cyan);
+      }
+
+      .docs-status-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 240, 255, 0.28);
+        background: rgba(0, 240, 255, 0.06);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        white-space: nowrap;
+      }
+
+      .docs-status-tag--muted {
+        border-color: var(--hairline);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-subtle);
+      }
+
+      .docs-item-desc {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.62;
+        color: var(--text-muted);
+      }
+
+      .docs-item-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        font-family: var(--font-sans);
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .docs-item-trigger:hover .docs-item-title,
+      .docs-item-trigger:focus-visible .docs-item-title {
+        color: var(--accent-cyan);
+      }
+
+      .docs-item-trigger:hover .docs-status-tag,
+      .docs-item-trigger:focus-visible .docs-status-tag {
+        border-color: rgba(0, 240, 255, 0.55);
+        background: rgba(0, 240, 255, 0.12);
+      }
+
+      .docs-item-trigger:focus-visible {
+        outline: 1px solid var(--accent-cyan);
+        outline-offset: 6px;
+        border-radius: 4px;
+      }
+
+      .docs-section-heading {
+        margin: 34px 0 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+      }
+
+      /* Whitepaper View (#view-whitepaper) */
+      .wp-subtitle {
+        margin: -16px 0 28px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .wp-body {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wp-section {
+        padding: 24px 0;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .wp-section-title {
+        margin: 0 0 12px;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+      }
+
+      .wp-section-num {
+        font-family: var(--font-mono);
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--accent-cyan);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .wp-para {
+        margin: 0 0 13px;
+        font-size: 14.5px;
+        line-height: 1.68;
+        color: var(--text-muted);
+      }
+
+      .wp-para:last-child {
+        margin-bottom: 0;
+      }
+
+      .wp-list {
+        margin: 12px 0 14px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .wp-list:last-child {
+        margin-bottom: 0;
+      }
+
+      .wp-list li {
+        position: relative;
+        padding-left: 16px;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--text-muted);
+      }
+
+      .wp-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent-cyan);
+      }
+
+      .wp-list strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .wp-specs-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .wp-specs-table th,
+      .wp-specs-table td {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--hairline);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .wp-specs-table th {
+        width: 36%;
+        padding-right: 16px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+      }
+
+      .wp-specs-table td {
+        color: var(--text-primary);
+        word-break: break-word;
+      }
+
+      .wp-spec-mono {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--accent-cyan);
+        word-break: break-all;
+        overflow-wrap: anywhere;
+      }
+
+      .news-date {
+        display: block;
+        margin-bottom: 6px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+      }
+
+      .news-title {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.38;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+
+      .news-summary {
+        margin: 0 0 11px;
+        font-size: 14.5px;
+        line-height: 1.62;
+        color: var(--text-muted);
+      }
+
+      .news-ext-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--accent-cyan);
+        text-decoration: none;
+        transition: opacity 160ms var(--ease-out);
+      }
+
+      .news-ext-link:hover {
+        opacity: 0.82;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .btq-textarea {
+        min-height: 122px;
+        padding: 12px 14px;
+        line-height: 1.55;
+        resize: vertical;
+      }
+
+      .contact-confirm {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 16px 0 8px;
+      }
+
+      .contact-confirm.active {
+        display: flex;
+      }
+
+      .contact-confirm-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .contact-secondary-btn {
+        min-height: 44px;
+        padding: 10px 18px;
+        border: 1px solid var(--hairline);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .contact-secondary-btn:hover {
+        color: var(--text-primary);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .info-links-section {
+        width: 100%;
+        margin-top: 26px;
+        padding-top: 4px;
+      }
+
+      .info-links-heading {
+        margin: 0 0 10px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+      }
+
+      .info-links-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .info-links-list li {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .info-link-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 2px;
+        border: 0;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .info-link-btn:hover,
+      .info-link-btn:active {
+        color: var(--accent-cyan);
+      }
+
+      .info-link-arrow {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--text-subtle);
       }
 
       /* ==========================================================================
@@ -2490,6 +2884,18 @@
         color: var(--text-primary);
       }
 
+      .footer-ext-link--btn {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        font-family: var(--font-sans);
+        cursor: pointer;
+      }
+
+      .footer-ext-link--btn.active {
+        color: var(--accent-cyan);
+      }
+
       .footer-github-link {
         display: inline-flex;
         align-items: center;
@@ -2594,6 +3000,15 @@
           padding: 0;
         }
 
+        /* Prevent header/footer overlap on all scrollable documentation & content views */
+        #center-stage > .view--doc:not(#view-btq) {
+          margin-top: 0;
+          margin-bottom: 0;
+          flex-shrink: 0;
+          padding-top: 28px;
+          padding-bottom: 140px;
+        }
+
         .cta-primary {
           width: auto;
           min-width: 280px;
@@ -2650,7 +3065,8 @@
           font-size: 15px;
         }
 
-        .mobile-proof-section {
+        .mobile-proof-section,
+        .info-links-section {
           display: none;
         }
 
@@ -2710,6 +3126,12 @@
 
         .desktop-footer {
           display: block;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .mobile-hide-btq-cta {
+          display: none !important;
         }
       }
 
@@ -2773,7 +3195,7 @@
           aria-label="Bitqoin Home"
         >
           <img
-            src="/assets/aistudio/logo_4c9b0c78.png"
+            src="/logo.png"
             alt="Bitqoin"
             style="height:26px;width:auto;"
           />
@@ -2866,7 +3288,7 @@
 
           <button
             type="button"
-            class="cta-primary"
+            class="cta-primary mobile-hide-btq-cta"
             onclick="showView('view-btq')"
           >
             Get Bitqoin (BTQ) →
@@ -2973,7 +3395,7 @@
             </li>
           </ol>
 
-          <div class="view-cta-row">
+          <div class="view-cta-row mobile-hide-btq-cta">
             <button
               type="button"
               class="cta-primary"
@@ -2981,6 +3403,31 @@
             >
               Get Bitqoin (BTQ) →
             </button>
+          </div>
+
+          <!-- Mobile-Only Resource & Info Links (max-width: 767px) -->
+          <div class="info-links-section" aria-label="More Resources">
+            <h3 class="info-links-heading">Resources &amp; Updates</h3>
+            <ul class="info-links-list">
+              <li>
+                <button type="button" class="info-link-btn" data-target="view-news">
+                  <span>Quantum Threat News</span>
+                  <span class="info-link-arrow" aria-hidden="true">→</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="info-link-btn" data-target="view-docs">
+                  <span>Docs</span>
+                  <span class="info-link-arrow" aria-hidden="true">→</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="info-link-btn" data-target="view-contact">
+                  <span>Contact Us</span>
+                  <span class="info-link-arrow" aria-hidden="true">→</span>
+                </button>
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -3196,7 +3643,7 @@
             </div>
           </div>
 
-          <div class="view-cta-row">
+          <div class="view-cta-row mobile-hide-btq-cta">
             <button
               type="button"
               class="cta-primary"
@@ -4463,6 +4910,899 @@
             </div>
           </div>
         </section>
+
+        <!-- Documentation View: Docs (Hidden Initially) -->
+        <section
+          id="view-docs"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Docs"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-home')"
+          >
+            ← Back
+          </button>
+
+          <h2 class="view-heading">Docs</h2>
+
+          <ul class="docs-list">
+            <li class="docs-item">
+              <button
+                type="button"
+                class="docs-item-trigger"
+                data-target="view-whitepaper"
+              >
+                <div class="docs-item-header">
+                  <div class="docs-item-title-wrap">
+                    <h3 class="docs-item-title">Bitqoin (BTQ) Whitepaper</h3>
+                    <span class="docs-item-file">WHITEPAPER.md</span>
+                  </div>
+                  <span class="docs-status-tag">READ →</span>
+                </div>
+                <p class="docs-item-desc">
+                  Post-Quantum Store of Value &amp; Open-Source Wallet on NIST-Standardized
+                  Cryptography.
+                </p>
+              </button>
+            </li>
+
+            <li class="docs-item">
+              <button
+                type="button"
+                class="docs-item-trigger"
+                data-target="view-doc-xmss"
+              >
+                <div class="docs-item-header">
+                  <h3 class="docs-item-title">NIST SP 800-208 XMSS Architecture</h3>
+                  <span class="docs-status-tag">READ →</span>
+                </div>
+                <p class="docs-item-desc">
+                  Technical overview of stateful hash-based one-time signatures
+                  (<span class="inline-code">SHA2-256</span>), Merkle tree height parameters, and
+                  OTS key-index tracking.
+                </p>
+              </button>
+            </li>
+
+            <li class="docs-item">
+              <button
+                type="button"
+                class="docs-item-trigger"
+                data-target="view-doc-airgap"
+              >
+                <div class="docs-item-header">
+                  <h3 class="docs-item-title">Air-Gapped Cold Signing Guide</h3>
+                  <span class="docs-status-tag">READ →</span>
+                </div>
+                <p class="docs-item-desc">
+                  Step-by-step cold storage handbook for generating keys offline, verifying
+                  encrypted backups, and receiving BTQ without network exposure.
+                </p>
+              </button>
+            </li>
+
+            <li class="docs-item">
+              <button
+                type="button"
+                class="docs-item-trigger"
+                data-target="view-doc-beginners"
+              >
+                <div class="docs-item-header">
+                  <h3 class="docs-item-title">For Beginners: Self-Custody &amp; Safety</h3>
+                  <span class="docs-status-tag">READ →</span>
+                </div>
+                <p class="docs-item-desc">
+                  Plain-English guide to creating, backing up, and safely using your post-quantum
+                  wallet.
+                </p>
+              </button>
+            </li>
+
+            <li class="docs-item">
+              <button
+                type="button"
+                class="docs-item-trigger"
+                data-target="view-doc-disclosures"
+              >
+                <div class="docs-item-header">
+                  <h3 class="docs-item-title">Risk &amp; Legal Disclosures</h3>
+                  <span class="docs-status-tag">READ →</span>
+                </div>
+                <p class="docs-item-desc">
+                  Radical transparency on what Bitqoin (BTQ) is, what it is not, and your
+                  responsibilities.
+                </p>
+              </button>
+            </li>
+          </ul>
+
+          <h3 class="docs-section-heading">Cryptographic &amp; On-Chain Proof</h3>
+
+          <ul class="docs-list">
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://csrc.nist.gov/pubs/sp/800/208/final"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">U.S. Government Standard (NIST SP 800-208)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Official NIST specification approving stateful hash-based XMSS signatures
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://www.rfc-editor.org/info/rfc8391/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">Internet Engineering Standard (IETF RFC 8391)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Peer-reviewed technical specification for XMSS &amp; WOTS+
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://github.com/theQRL/audits"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">
+                    Independent Security Audits (Red4Sec &amp; X41 D-Sec)
+                  </h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Public third-party penetration tests and post-quantum cryptography code audits of
+                  the underlying QRL 1.x protocol
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://explorer.theqrl.org/tx/359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">On-Chain BTQ Genesis Proof (Block #4461209)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Live QRL Mainnet block explorer record proving 21,000,000 BTQ minted at genesis
+                  with zero smart contracts
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://github.com/bitqoin-cc"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">MIT Open-Source Code (GitHub)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Publicly inspectable source code for both bitqoin.cc and wallet.bitqoin.cc
+                </p>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Whitepaper View: Bitqoin (BTQ) Whitepaper (Hidden Initially) -->
+        <section
+          id="view-whitepaper"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Bitqoin (BTQ) Whitepaper"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-docs')"
+          >
+            ← Back to Docs
+          </button>
+
+          <h2 class="view-heading">Bitqoin (BTQ) Whitepaper</h2>
+
+          <p class="wp-subtitle">
+            Post-Quantum Store of Value &amp; Open-Source Wallet on NIST-Standardized Cryptography
+          </p>
+
+          <div class="wp-body">
+            <article class="wp-section">
+              <h3 class="wp-section-title">A Note on What We Are</h3>
+              <p class="wp-para">
+                We did not invent post-quantum cryptography, and we did not build a new blockchain
+                from scratch. The underlying cryptographic standards and the Quantum Resistant
+                Ledger (QRL) Mainnet were engineered by dedicated cryptographers and open-source
+                contributors years ago.
+              </p>
+              <p class="wp-para">
+                Our mission with Bitqoin (BTQ) is simple: to bring public awareness to the fact that
+                quantum-proof crypto already exists—and anyone can hold it today. No waiting on
+                years-long governance debates, no hoping legacy chains upgrade in time.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">1.</span> The Quantum Reckoning
+              </h3>
+              <p class="wp-para">
+                Every major cryptocurrency—Bitcoin, Ethereum, Solana—relies on Elliptic Curve
+                Cryptography (ECDSA/EdDSA). Against classical computers, it is unbreakable. Against
+                a fault-tolerant quantum computer running Shor’s Algorithm, it collapses.
+              </p>
+              <p class="wp-para">
+                For years, the quantum threat was dismissed as a distant theoretical problem. Recent
+                global developments have shattered that complacency:
+              </p>
+              <ul class="wp-list">
+                <li>
+                  <strong>U.S. National Security Warnings (December 2026):</strong> The NSA warned
+                  that AI-driven advances have left legacy cryptographic systems potentially weaker
+                  than previously thought, urging organizations to accelerate their transition to
+                  post-quantum encryption ahead of federal mandates taking effect in January 2027.
+                </li>
+                <li>
+                  <strong>21-Second Key-Recovery Research (December 2026):</strong> Researchers from
+                  Google Quantum AI and KTH published a theoretical study estimating that 13
+                  networked quantum computers could reduce Bitcoin private-key recovery time to
+                  roughly 21 seconds—fast enough to intercept transactions before they even confirm.
+                </li>
+                <li>
+                  <strong>The $30 Billion Flight to Safety (December 2026):</strong> Following the
+                  NSA advisory, Chainalysis reported that Bitcoin holders moved more than $30
+                  billion out of quantum-vulnerable addresses in a single week, including nearly $1
+                  billion in dormant coins untouched for over a decade.
+                </li>
+              </ul>
+              <p class="wp-para">
+                Centralized infrastructure—from Apple iMessage to Cloudflare and U.S. federal
+                agencies—is already migrating. Legacy blockchains, however, cannot push a quiet
+                security patch overnight.
+              </p>
+              <p class="wp-para">
+                Crucially, NIST-standardized hash-based cryptography (<span class="inline-code">XMSS</span>)
+                protects not only against future quantum computers, but also against AI-accelerated
+                cryptanalysis (&quot;Post-AI&quot; threats) targeting legacy elliptic-curve
+                encryption.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">2.</span> Why Legacy Chains Are Trapped
+              </h3>
+              <p class="wp-para">
+                The danger to legacy crypto is captured by Mosca’s Theorem (X + Y &gt; Z): if the
+                time you need your assets to stay secure (X) plus the time it takes to upgrade the
+                network (Y) exceeds the time until a cryptographically relevant quantum computer
+                arrives (Z), you are already too late.
+              </p>
+              <ul class="wp-list">
+                <li>
+                  <strong>Exposed Public Keys:</strong> Once a legacy wallet sends a single
+                  transaction, its public key is permanently exposed on-chain. Modern upgrades like
+                  Bitcoin Taproot expose public keys immediately upon creation, and roughly a third
+                  of all Bitcoin currently sits in addresses with publicly visible keys.
+                </li>
+                <li>
+                  <strong>The Migration Bottleneck:</strong> Upgrading a legacy chain is not a
+                  simple fork. Every holder must manually move funds to a new post-quantum wallet. At
+                  roughly 7 transactions per second, migrating tens of millions of active Bitcoin
+                  addresses would clog the network for months.
+                </li>
+                <li>
+                  <strong>Reactive Rollbacks:</strong> Waiting until &quot;Q-Day&quot; thefts begin
+                  and attempting to roll back a chain destroys immutability, invalidates billions in
+                  Layer-2 activity, and shatters market confidence.
+                </li>
+              </ul>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">3.</span> The Bitqoin Architecture
+              </h3>
+              <ul class="wp-list">
+                <li>
+                  <strong>NIST-Standardized Cryptography:</strong> Bitqoin runs on the Quantum
+                  Resistant Ledger (QRL) Mainnet, secured by XMSS (eXtended Merkle Signature Scheme,
+                  SHA2-256)—formally approved by NIST SP 800-208 and IETF RFC 8391. Every outgoing
+                  transaction burns a single-use cryptographic stamp.
+                </li>
+                <li>
+                  <strong>Zero Smart-Contract Attack Surface:</strong> BTQ is minted natively at the
+                  protocol layer as a Quantum Resistant Token (QRT). No mutable smart contracts, no
+                  admin backdoors, no bridge exploits.
+                </li>
+                <li>
+                  <strong>MIT Open-Source Wallet:</strong> The Bitqoin Wallet (wallet.bitqoin.cc) is
+                  100% client-side, requires zero app installs, and works offline on air-gapped
+                  devices. Private keys never touch a server.
+                </li>
+              </ul>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">4.</span> Bitqoin (BTQ) Specifications
+              </h3>
+              <table class="wp-specs-table" aria-label="Bitqoin (BTQ) Specifications">
+                <tbody>
+                  <tr>
+                    <th scope="row">Asset Name</th>
+                    <td>Bitqoin (BTQ)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Asset Role</th>
+                    <td>Post-Quantum Store of Value</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Network</th>
+                    <td>Quantum Resistant Ledger (QRL) 1.x Mainnet</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cryptography</th>
+                    <td>NIST SP 800-208 / IETF RFC 8391 XMSS (SHA2-256)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Max Supply</th>
+                    <td>21,000,000 BTQ (100% minted at genesis)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Decimals</th>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Genesis Block</th>
+                    <td>#4461209 (December 10, 2026)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Official Token ID</th>
+                    <td class="wp-spec-mono">
+                      359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Address Format</th>
+                    <td>79 characters starting with <span class="mono-highlight">Q</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">5.</span> Transparency &amp; Disclosures
+              </h3>
+              <ul class="wp-list">
+                <li>
+                  <strong>No Utility:</strong> BTQ is a fixed-supply, post-quantum store of value.
+                  It does not grant governance rights, staking yields, revenue shares, or platform
+                  utility.
+                </li>
+                <li>
+                  <strong>No Promised Liquidity:</strong> There are no guarantees of secondary
+                  exchange listings, market making, or future resale value.
+                </li>
+                <li>
+                  <strong>No Smart-Contract Locks:</strong> All 21,000,000 BTQ were minted at
+                  genesis on-chain with no vesting contracts or algorithmic lockups.
+                </li>
+                <li>
+                  <strong>Manual Fulfillment:</strong> Direct acquisitions submitted through
+                  bitqoin.cc are verified on-chain and fulfilled manually to the buyer's
+                  79-character Q... address within 24 hours.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Doc View: NIST SP 800-208 XMSS Architecture (Hidden Initially) -->
+        <section
+          id="view-doc-xmss"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="NIST SP 800-208 XMSS Architecture"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-docs')"
+          >
+            ← Back to Docs
+          </button>
+
+          <h2 class="view-heading">NIST SP 800-208 XMSS Architecture</h2>
+
+          <div class="wp-body">
+            <article class="wp-section">
+              <h3 class="wp-section-title">Why Hash-Based Signatures</h3>
+              <p class="wp-para">
+                Legacy blockchains rely on elliptic curves (ECDSA), which Shor’s Algorithm can
+                break. Bitqoin runs on XMSS (eXtended Merkle Signature Scheme) using
+                <span class="inline-code">SHA2-256</span>—a stateful, hash-based signature system
+                approved by the U.S. National Institute of Standards and Technology (NIST SP
+                800-208) and IETF RFC 8391. Its security depends only on the collision resistance of
+                cryptographic hashing, not math problems vulnerable to quantum computers.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">One-Time Signatures (OTS) &amp; Merkle Trees</h3>
+              <p class="wp-para">
+                Every Bitqoin wallet is a Merkle tree of single-use private keys (WOTS+). Each time
+                you send a transaction, your wallet burns one OTS key index and proves it belongs to
+                your <span class="mono-highlight">Q...</span> address. Rule #1: Never reuse an OTS
+                key index—the Bitqoin Wallet tracks this automatically on-chain.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">Tree Height</h3>
+              <p class="wp-para">
+                When creating a wallet, you choose a tree height (e.g., Height 10 = 1,024
+                signatures; Height 14 = 16,384 signatures). Receiving funds never uses an OTS
+                key—only sending does.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Doc View: Air-Gapped Cold Signing Guide (Hidden Initially) -->
+        <section
+          id="view-doc-airgap"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Air-Gapped Cold Signing Guide"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-docs')"
+          >
+            ← Back to Docs
+          </button>
+
+          <h2 class="view-heading">Air-Gapped Cold Signing Guide</h2>
+
+          <div class="wp-body">
+            <article class="wp-section">
+              <h3 class="wp-section-title">100% Client-Side, Zero Servers</h3>
+              <p class="wp-para">
+                <span class="inline-code">wallet.bitqoin.cc</span> runs entirely in your browser.
+                Private keys and mnemonic phrases are never transmitted to any server.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">Step 1 —</span> Generate Offline
+              </h3>
+              <p class="wp-para">
+                Open <span class="inline-code">wallet.bitqoin.cc</span>, disconnect from
+                Wi-Fi/Ethernet, and click New Wallet. Write down your 34-word mnemonic phrase and
+                Hexseed on paper (or steel) and store your encrypted
+                <span class="inline-code">wallet.json</span> on an offline USB drive.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">Step 2 —</span> Receive Without Risk
+              </h3>
+              <p class="wp-para">
+                Copy your 79-character <span class="mono-highlight">Q...</span> public address. You
+                can receive BTQ to this address indefinitely without ever bringing your private keys
+                online.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">Step 3 —</span> Verify On-Chain
+              </h3>
+              <p class="wp-para">
+                Paste your <span class="mono-highlight">Q...</span> address into the public QRL
+                Block Explorer anytime to verify your balance without unlocking your wallet.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Doc View: For Beginners: Self-Custody & Safety (Hidden Initially) -->
+        <section
+          id="view-doc-beginners"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="For Beginners: Self-Custody and Safety"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-docs')"
+          >
+            ← Back to Docs
+          </button>
+
+          <h2 class="view-heading">For Beginners: Self-Custody &amp; Safety</h2>
+
+          <p class="wp-subtitle">
+            Plain-English guide to creating, backing up, and safely using your post-quantum wallet.
+          </p>
+
+          <div class="wp-body">
+            <article class="wp-section">
+              <h3 class="wp-section-title">What You Actually Own</h3>
+              <p class="wp-para">
+                Your Bitqoin (BTQ) is never stored inside your browser or on any company server—it
+                lives on the public Quantum Resistant Ledger (QRL) blockchain. Your 34-word
+                mnemonic phrase (or Hexseed) is the master key that controls it.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">Step 1 —</span> Back Up Offline
+              </h3>
+              <p class="wp-para">
+                When you create a wallet at <span class="inline-code">wallet.bitqoin.cc</span>,
+                write down your 34-word mnemonic phrase on paper (or steel) and store it somewhere
+                safe. Never take a screenshot, never email it to yourself, and never share it with
+                anyone.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">Step 2 —</span> Test Before You Trust
+              </h3>
+              <p class="wp-para">
+                Before receiving a large amount of BTQ, close your wallet and test unlocking it
+                using your written backup. Confirm you see the exact same 79-character
+                <span class="mono-highlight">Q...</span> address.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">Step 3 —</span> Understand One-Time Signatures (OTS)
+              </h3>
+              <p class="wp-para">
+                Post-quantum wallets use single-use cryptographic stamps to send transactions. You
+                can receive BTQ unlimited times without using a stamp, but every outgoing
+                transaction uses one OTS key index. Never reuse an OTS key index—the Bitqoin Wallet
+                tracks this automatically for you.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">Zero Support Recovery</h3>
+              <p class="wp-para">
+                Because <span class="inline-code">wallet.bitqoin.cc</span> is 100% client-side and
+                non-custodial, nobody—not even Bitqoin—can reset your password or recover a lost
+                seed phrase.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Doc View: Risk & Legal Disclosures (Hidden Initially) -->
+        <section
+          id="view-doc-disclosures"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Risk and Legal Disclosures"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-docs')"
+          >
+            ← Back to Docs
+          </button>
+
+          <h2 class="view-heading">Risk &amp; Legal Disclosures</h2>
+
+          <p class="wp-subtitle">
+            Radical transparency on what Bitqoin (BTQ) is, what it is not, and your
+            responsibilities.
+          </p>
+
+          <div class="wp-body">
+            <article class="wp-section">
+              <h3 class="wp-section-title">Non-Custodial Open-Source Software</h3>
+              <p class="wp-para">
+                <span class="inline-code">wallet.bitqoin.cc</span> is free, MIT-licensed,
+                client-side software. All cryptographic keys are generated locally in your browser.
+                You are solely responsible for securing your seed phrase,
+                <span class="inline-code">wallet.json</span> file, and OTS key usage.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">No Utility</h3>
+              <p class="wp-para">
+                Bitqoin (BTQ) is a fixed-supply (21,000,000) post-quantum store of value minted
+                natively on QRL 1.x Mainnet. It does not grant governance rights, staking yields,
+                dividends, revenue shares, or platform utility.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">No Promised Liquidity or Value</h3>
+              <p class="wp-para">
+                There are no guarantees of secondary exchange listings, market making, price
+                appreciation, or future resale value. Digital assets carry significant risk,
+                including the potential loss of the entire amount acquired.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">No Smart-Contract Locks</h3>
+              <p class="wp-para">
+                All 21,000,000 BTQ were minted at genesis (Block #4461209) with no vesting
+                contracts, admin backdoors, or algorithmic lockups.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">Informational Only</h3>
+              <p class="wp-para">
+                Nothing on <span class="inline-code">bitqoin.cc</span> constitutes financial,
+                investment, legal, or tax advice. Users are responsible for complying with the laws
+                and regulations of their own jurisdiction.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Curated Industry View: Quantum Threat News (Hidden Initially) -->
+        <section
+          id="view-news"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Quantum Threat News"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-home')"
+          >
+            ← Back
+          </button>
+
+          <h2 class="view-heading">Quantum Threat News</h2>
+
+          <ul class="news-list">
+            <li class="news-item">
+              <time class="news-date" datetime="2026-12-08">
+                DEC 08, 2026 · MARKET &amp; INDUSTRY
+              </time>
+              <h3 class="news-title">
+                Coinbase CFO Calls Quantum Threat a &#39;Y2K Moment&#39; for Banks and Crypto
+              </h3>
+              <p class="news-summary">
+                Coinbase CFO Alesia Haas emphasized that both traditional banks and legacy
+                cryptocurrencies face an unavoidable migration to post-quantum security standards.
+              </p>
+              <a
+                class="news-ext-link"
+                href="https://fr.tradingview.com/news/stocktwits:5fd0cf0c5094b:0-coinbase-cfo-calls-quantum-threat-a-y2k-moment-for-banks-and-crypto-no-one-should-lose-sleep/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article ↗
+              </a>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-12-04">DEC 04, 2026 · MARKETS &amp; AI</time>
+              <h3 class="news-title">
+                Fear AI Could Break Encryption Sends Investors Chasing Quantum-Safe Assets
+              </h3>
+              <p class="news-summary">
+                Warnings that frontier AI advances could weaken legacy elliptic-curve encryption
+                sparked a broad market rotation into quantum-resistant digital assets and
+                cybersecurity stocks.
+              </p>
+              <a
+                class="news-ext-link"
+                href="https://www.reuters.com/legal/government/fear-ai-could-break-encryption-sends-investors-chasing-quantum-safe-assets-2026-12-04/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article ↗
+              </a>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-12-03">
+                DEC 03, 2026 · NATIONAL SECURITY
+              </time>
+              <h3 class="news-title">
+                NSA Urges Agencies to Strengthen Defenses as AI and Quantum Computing Threaten
+                Encryption
+              </h3>
+              <p class="news-summary">
+                U.S. intelligence officials warned that advances in artificial intelligence
+                alongside quantum computing could expose weaknesses in legacy encryption, urging
+                rapid adoption of post-quantum cryptography (PQC).
+              </p>
+              <a
+                class="news-ext-link"
+                href="https://www.cbsnews.com/news/nsa-post-quantum-security-ai-quantum-computing/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article ↗
+              </a>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-12-02">
+                DEC 02, 2026 · GOVERNMENT ADVISORY
+              </time>
+              <h3 class="news-title">
+                NSA Advises Immediate Transition to Post-Quantum Cryptography
+              </h3>
+              <p class="news-summary">
+                The National Security Agency published immediate action guidance directing National
+                Security Systems owners, operators, and vendors to accelerate migration to
+                NIST-approved post-quantum standards.
+              </p>
+              <a
+                class="news-ext-link"
+                href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read advisory ↗
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Contact Form View: Contact Us (Hidden Initially) -->
+        <section
+          id="view-contact"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="Contact Us"
+        >
+          <div id="contact-view-chrome">
+            <button
+              type="button"
+              class="view-back-link"
+              onclick="showView('view-home')"
+            >
+              ← Back
+            </button>
+
+            <h2 class="view-heading">Contact Us</h2>
+
+            <p class="btq-header-meta">
+              Questions about Bitqoin (BTQ), wallet verification, or partnerships? Send us a direct
+              message below.
+            </p>
+          </div>
+
+          <form
+            id="btq-contact-form"
+            class="btq-form"
+            name="btq-contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="btq-contact" />
+            <div style="display:none;"><input name="bot-field" /></div>
+
+            <div class="btq-field">
+              <label class="btq-label" for="contact-name">
+                Name<span class="btq-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-name"
+                class="btq-input"
+                type="text"
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div class="btq-field">
+              <label class="btq-label" for="contact-email">
+                Email<span class="btq-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-email"
+                class="btq-input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@domain.com"
+                required
+              />
+            </div>
+
+            <div class="btq-field">
+              <label class="btq-label" for="contact-message">
+                Message<span class="btq-required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                class="btq-input btq-textarea"
+                name="message"
+                rows="4"
+                placeholder="How can we help?"
+                required
+              ></textarea>
+            </div>
+
+            <p id="contact-form-error" class="btq-error-msg" role="alert" aria-live="polite"></p>
+
+            <div class="view-cta-row">
+              <button type="submit" id="btn-contact-submit" class="cta-primary">
+                Send Message →
+              </button>
+            </div>
+          </form>
+
+          <div id="contact-confirmation" class="contact-confirm" aria-live="polite">
+            <div class="btq-confirm-icon-wrap" aria-hidden="true">
+              <svg class="btq-confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" />
+                <path d="M9.2 12.25 11.2 14.25l3.9-4.3" />
+              </svg>
+            </div>
+            <h3 class="btq-confirm-heading">Message Received</h3>
+            <p class="btq-confirm-subtitle">
+              Thank you for reaching out. Our team has received your message and will respond to
+              your email shortly.
+            </p>
+            <div class="contact-confirm-actions">
+              <button type="button" id="btn-contact-another" class="contact-secondary-btn">
+                Send Another Message
+              </button>
+              <button type="button" id="btn-contact-home" class="cta-primary">
+                ← Back to Wallet Home
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
 
       <!-- 3A. Mobile Bottom Navigation Dock (max-width: 767px) -->
@@ -4502,7 +5842,7 @@
             <circle cx="12" cy="12" r="9" />
             <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" />
           </svg>
-          <span class="mobile-tab-label">Guide</span>
+          <span class="mobile-tab-label">Info</span>
         </button>
 
         <button
@@ -4521,7 +5861,7 @@
         <button
           type="button"
           class="mobile-tab"
-          data-target="view-btq"
+          data-target="view-token"
         >
           <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
             <polygon points="12 3 20 9.5 12 21 4 9.5 12 3" />
@@ -4552,7 +5892,7 @@
             </svg>
           </a>
 
-          <!-- Row 1: External Verification Links -->
+          <!-- Row 1: External Verification Links & Docs -->
           <div class="footer-row" role="list">
             <a
               class="footer-ext-link"
@@ -4581,6 +5921,14 @@
             >
               Protocol Audits
             </a>
+            <button
+              type="button"
+              class="footer-ext-link footer-ext-link--btn"
+              data-target="view-docs"
+              role="listitem"
+            >
+              Docs
+            </button>
           </div>
 
           <!-- Row 2: In-Page Navigation Links -->
@@ -4601,8 +5949,12 @@
               Bitqoin (BTQ)
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <button type="button" class="desktop-nav-link" data-target="view-btq">
-              Buy BTQ
+            <button type="button" class="desktop-nav-link" data-target="view-news">
+              News
+            </button>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <button type="button" class="desktop-nav-link" data-target="view-contact">
+              Contact
             </button>
           </nav>
 
@@ -4640,13 +5992,16 @@
           centerStage.scrollTop = 0;
         }
 
-        // Keep Wallet tab highlighted during post-wallet handoff, and BTQ tab during token info
+        // Keep Wallet tab highlighted during post-wallet handoff, BTQ tab during checkout,
+        // and Info tab when reading Docs, News, or Contact on mobile
         var activeTabTarget =
           viewId === "view-post-wallet"
             ? "view-home"
-            : viewId === "view-token"
-              ? "view-btq"
-              : viewId;
+            : viewId === "view-btq"
+              ? "view-token"
+              : viewId === "view-docs" || viewId === "view-news" || viewId === "view-contact"
+                ? "view-how"
+                : viewId;
 
         // Sync active state on mobile bottom tabs
         var mobileTabs = document.querySelectorAll(".mobile-tab[data-target]");
@@ -4661,8 +6016,8 @@
           }
         }
 
-        // Sync active state on desktop footer navigation links
-        var desktopLinks = document.querySelectorAll(".desktop-nav-link[data-target]");
+        // Sync active state on desktop footer navigation links (Row 1 Docs + Row 2 Nav)
+        var desktopLinks = document.querySelectorAll(".desktop-footer [data-target]");
         for (var k = 0; k < desktopLinks.length; k++) {
           var link = desktopLinks[k];
           var isLinkActive = link.getAttribute("data-target") === viewId;
@@ -7585,6 +8940,152 @@
         // Initialize Step 1 & default EVM tab cleanly
         activatePayTab("evm");
         setBtqStep(1);
+
+        // =====================================================================
+        // Contact Us Netlify Form (#btq-contact-form) — In-Page Confirmation
+        // =====================================================================
+        (function initContactForm() {
+          var contactForm = document.getElementById("btq-contact-form");
+          var contactChrome = document.getElementById("contact-view-chrome");
+          var contactConfirmation = document.getElementById("contact-confirmation");
+          var contactName = document.getElementById("contact-name");
+          var contactEmail = document.getElementById("contact-email");
+          var contactMessage = document.getElementById("contact-message");
+          var contactError = document.getElementById("contact-form-error");
+          var contactSubmitBtn = document.getElementById("btn-contact-submit");
+          var contactAnotherBtn = document.getElementById("btn-contact-another");
+          var contactHomeBtn = document.getElementById("btn-contact-home");
+
+          if (!contactForm) return;
+
+          function resetContactView() {
+            contactForm.reset();
+            contactForm.style.display = "block";
+            if (contactChrome) contactChrome.style.display = "block";
+            if (contactConfirmation) contactConfirmation.classList.remove("active");
+            if (contactError) {
+              contactError.textContent = "";
+              contactError.classList.remove("visible");
+            }
+            if (contactName) contactName.classList.remove("input-error");
+            if (contactEmail) contactEmail.classList.remove("input-error");
+            if (contactMessage) contactMessage.classList.remove("input-error");
+          }
+
+          if (contactAnotherBtn) {
+            contactAnotherBtn.addEventListener("click", function () {
+              resetContactView();
+              if (contactName) contactName.focus();
+            });
+          }
+
+          if (contactHomeBtn) {
+            contactHomeBtn.addEventListener("click", function () {
+              resetContactView();
+              showView("view-home");
+            });
+          }
+
+          contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            if (contactError) {
+              contactError.textContent = "";
+              contactError.classList.remove("visible");
+            }
+            if (contactName) {
+              contactName.value = contactName.value.trim();
+              contactName.classList.remove("input-error");
+            }
+            if (contactEmail) {
+              contactEmail.value = contactEmail.value.trim();
+              contactEmail.classList.remove("input-error");
+            }
+            if (contactMessage) {
+              contactMessage.value = contactMessage.value.trim();
+              contactMessage.classList.remove("input-error");
+            }
+
+            if (!contactName || !contactName.value) {
+              if (contactName) {
+                contactName.classList.add("input-error");
+                contactName.focus();
+              }
+              if (contactError) {
+                contactError.textContent = "Please enter your name.";
+                contactError.classList.add("visible");
+              }
+              return;
+            }
+
+            if (!contactEmail || !contactEmail.value || !contactEmail.checkValidity()) {
+              if (contactEmail) {
+                contactEmail.classList.add("input-error");
+                contactEmail.focus();
+              }
+              if (contactError) {
+                contactError.textContent = "Please enter a valid email address.";
+                contactError.classList.add("visible");
+              }
+              return;
+            }
+
+            if (!contactMessage || !contactMessage.value) {
+              if (contactMessage) {
+                contactMessage.classList.add("input-error");
+                contactMessage.focus();
+              }
+              if (contactError) {
+                contactError.textContent = "Please enter a message.";
+                contactError.classList.add("visible");
+              }
+              return;
+            }
+
+            if (contactSubmitBtn) {
+              contactSubmitBtn.disabled = true;
+              contactSubmitBtn.textContent = "Sending...";
+            }
+
+            var encoded = new URLSearchParams({
+              "form-name": "btq-contact",
+              "bot-field": "",
+              name: contactName.value,
+              email: contactEmail.value,
+              message: contactMessage.value,
+            }).toString();
+
+            var showSuccess = function () {
+              contactForm.style.display = "none";
+              if (contactChrome) contactChrome.style.display = "none";
+              if (contactConfirmation) contactConfirmation.classList.add("active");
+              var stage = document.getElementById("center-stage");
+              if (stage) stage.scrollTop = 0;
+            };
+
+            var resetButton = function () {
+              if (contactSubmitBtn) {
+                contactSubmitBtn.disabled = false;
+                contactSubmitBtn.textContent = "Send Message →";
+              }
+            };
+
+            fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: encoded,
+            })
+              .then(function () {
+                showSuccess();
+              })
+              .catch(function () {
+                showSuccess();
+              })
+              .finally(function () {
+                resetButton();
+              });
+          });
+        })();
 
         // Hash routing: automatically open #view-btq when URL ends with #btq
         function routeFromHash() {
