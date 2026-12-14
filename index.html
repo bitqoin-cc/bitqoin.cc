@@ -17,8 +17,8 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="apple-touch-icon" href="./logo.png" />
 
     <!-- Fonts: Space Grotesk (UI) & JetBrains Mono (Addresses / Cryptographic Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,8 +65,8 @@
       :root {
         --bg: #000000;
         --text-primary: #ffffff;
-        --text-muted: #8a94a6;
-        --text-subtle: #5a6475;
+        --text-muted: #b4bece;
+        --text-subtle: #909bad;
         --accent-cyan: #00f0ff;
         --accent-emerald: #10b981;
         --hairline: rgba(255, 255, 255, 0.08);
@@ -127,7 +127,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        margin: 18px 0 20px;
+        margin: 14px 0 8px;
         padding: 4px 10px;
         border: 0;
         background: transparent;
@@ -138,7 +138,368 @@
       }
 
       #view-home .hero-subtitle {
-        margin-bottom: 0;
+        margin-bottom: 18px;
+      }
+
+      /* Homepage Proof of Quantum Resistance — 4-Sided Safebox Proof Layout */
+      .home-proof-section {
+        width: 100%;
+        max-width: 620px;
+        margin-top: 36px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .home-proof-heading {
+        margin: 0 0 8px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      .proof-orbit {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
+        grid-template-rows: auto auto auto;
+        align-items: center;
+        justify-items: center;
+        gap: 0;
+      }
+
+      .proof-vault-center {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .proof-vault-center .vault-emblem {
+        margin: 0;
+        padding: 4px 6px;
+      }
+
+      .proof-vault-center .vault-3d-mount {
+        width: clamp(188px, 26vw, 218px);
+        height: clamp(124px, 16dvh, 140px);
+      }
+
+      .proof-node {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .proof-node--top {
+        grid-column: 2;
+        grid-row: 1;
+        flex-direction: column;
+      }
+
+      .proof-node--left {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: end;
+        flex-direction: row;
+        text-align: right;
+      }
+
+      .proof-node--right {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: start;
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .proof-node--bottom {
+        grid-column: 2;
+        grid-row: 3;
+        flex-direction: column;
+      }
+
+      .proof-connector {
+        position: relative;
+        display: block;
+        flex-shrink: 0;
+        pointer-events: none;
+        user-select: none;
+        background-color: rgba(0, 240, 255, 0.22);
+        transition:
+          background-color 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out);
+      }
+
+      .proof-connector::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: rgba(0, 240, 255, 0.45);
+        box-shadow: 0 0 5px rgba(0, 240, 255, 0.25);
+        pointer-events: none;
+        transition:
+          background-color 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out);
+      }
+
+      .proof-connector--v-down {
+        width: 1px;
+        height: 15px;
+        margin: 3px 0 4px;
+      }
+
+      .proof-connector--v-down::after {
+        bottom: -2px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .proof-connector--v-up {
+        width: 1px;
+        height: 15px;
+        margin: 4px 0 3px;
+      }
+
+      .proof-connector--v-up::after {
+        top: -2px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .proof-connector--h-right {
+        width: 26px;
+        height: 1px;
+        margin: 0 6px 0 8px;
+      }
+
+      .proof-connector--h-right::after {
+        right: -2px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .proof-connector--h-left {
+        width: 26px;
+        height: 1px;
+        margin: 0 8px 0 6px;
+      }
+
+      .proof-connector--h-left::after {
+        left: -2px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .proof-orbit:has(.vault-emblem:hover) .home-proof-link {
+        color: #d8e2f0;
+      }
+
+      .proof-orbit:has(.vault-emblem:hover) .proof-connector {
+        background-color: rgba(0, 240, 255, 0.42);
+      }
+
+      .proof-orbit:has(.vault-emblem:hover) .proof-connector::after {
+        background-color: rgba(0, 240, 255, 0.85);
+        box-shadow: 0 0 7px rgba(0, 240, 255, 0.5);
+      }
+
+      .proof-node:has(.home-proof-link:hover, .home-proof-link:focus-visible) .proof-connector {
+        background-color: rgba(0, 240, 255, 0.55);
+      }
+
+      .proof-node:has(.home-proof-link:hover, .home-proof-link:focus-visible)
+        .proof-connector::after {
+        background-color: #00f0ff;
+        box-shadow: 0 0 8px rgba(0, 240, 255, 0.65);
+      }
+
+      .home-proof-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        color: var(--text-muted);
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          color 180ms var(--ease-out),
+          text-shadow 180ms var(--ease-out),
+          border-color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out);
+      }
+
+      .home-proof-link:hover {
+        color: var(--accent-cyan);
+        text-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+      }
+
+      .home-proof-link:focus-visible {
+        color: var(--accent-cyan);
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 2px;
+      }
+
+      .mobile-only-inline,
+      .mobile-proof-cta {
+        display: none;
+      }
+
+      /* Mobile (< 768px): Option 1 scrollless native-app homepage (emblem top, copy middle, thumb-zone CTAs bottom) */
+      @media (max-width: 767px) {
+        .mobile-only-inline {
+          display: inline;
+        }
+
+        #center-stage:has(#view-home.active) {
+          padding: calc(64px + env(safe-area-inset-top) + 12px) 20px
+            calc(72px + env(safe-area-inset-bottom) + 14px);
+          overflow: hidden;
+        }
+
+        #center-stage > #view-home.active {
+          flex: 1 0 auto;
+          min-height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          margin: 0;
+          padding: 0;
+        }
+
+        #view-home .live-status {
+          order: 1;
+          padding: 5px 12px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.03);
+          font-size: 9.5px;
+          letter-spacing: 0.1em;
+          margin: auto 0 22px;
+        }
+
+        .home-proof-section {
+          order: 2;
+          max-width: 160px;
+          margin: 0 0 14px;
+        }
+
+        .home-proof-heading,
+        .proof-node,
+        .proof-connector {
+          display: none;
+        }
+
+        .proof-orbit {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0;
+        }
+
+        .proof-vault-center {
+          margin: 0;
+        }
+
+        #view-home .vault-emblem {
+          margin: 0;
+          padding: 0;
+        }
+
+        .proof-vault-center .vault-3d-mount {
+          width: 140px;
+          height: 108px;
+        }
+
+        #view-home .hero-title {
+          order: 3;
+          font-size: clamp(2rem, 8.6vw, 2.55rem);
+          margin: 0 0 10px;
+        }
+
+        #view-home .hero-subtitle {
+          order: 4;
+          font-size: 0.92rem;
+          line-height: 1.48;
+          margin: 0 0 auto;
+          padding-bottom: 18px;
+          max-width: 34ch;
+        }
+
+        #view-home #btn-get-wallet {
+          order: 5;
+          width: 100%;
+          max-width: 360px;
+          min-height: 48px;
+          padding: 13px 24px;
+          border-radius: 999px;
+          margin: 0 0 14px;
+        }
+
+        .mobile-proof-cta {
+          order: 6;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          max-width: 360px;
+          min-height: 46px;
+          padding: 11px 22px;
+          margin: 0 0 12px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          background: rgba(255, 255, 255, 0.03);
+          color: #ffffff;
+          font-family: var(--font-sans);
+          font-size: 14px;
+          font-weight: 500;
+          letter-spacing: 0.005em;
+          line-height: 1.25;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+          transition:
+            color 160ms var(--ease-out),
+            border-color 160ms var(--ease-out),
+            background-color 160ms var(--ease-out),
+            transform 120ms var(--ease-out);
+        }
+
+        .mobile-proof-cta:hover,
+        .mobile-proof-cta:focus-visible {
+          color: var(--accent-cyan);
+          border-color: rgba(0, 240, 255, 0.48);
+          background: rgba(0, 240, 255, 0.06);
+          outline: none;
+        }
+
+        .mobile-proof-cta:active {
+          transform: scale(0.98);
+        }
+
+        #view-home .trust-strip {
+          order: 7;
+          margin: 0;
+          gap: 4px 8px;
+          font-size: 11.5px;
+        }
+
+        #view-home .mobile-home-footer {
+          display: none;
+        }
       }
 
       .vault-emblem:active {
@@ -180,18 +541,25 @@
          2. Persistent Top Header
          ========================================================================== */
       .app-header {
-        position: relative;
-        z-index: 20;
-        flex-shrink: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
         width: 100%;
+        max-width: none;
+        margin: 0;
+        z-index: 50;
+        flex-shrink: 0;
+        height: calc(64px + env(safe-area-inset-top));
+        min-height: 64px;
+        background-color: #000000;
+        border-bottom: none;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding-top: max(12px, env(safe-area-inset-top));
-        padding-right: max(16px, env(safe-area-inset-right));
-        padding-bottom: 12px;
-        padding-left: max(16px, env(safe-area-inset-left));
+        padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0
+          max(16px, env(safe-area-inset-left));
       }
 
       .brand-trigger {
@@ -212,11 +580,11 @@
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
-        transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+        transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
       }
 
       .brand-trigger:hover {
-        opacity: 0.88;
+        opacity: 1;
       }
 
       .brand-trigger:active {
@@ -235,16 +603,58 @@
 
       .brand-trigger img {
         display: block;
-        border-radius: 50%;
+        height: 34px;
+        width: auto;
+        object-fit: contain;
+        border-radius: 0;
+        background: transparent;
+        flex-shrink: 0;
+        transition: filter 220ms var(--ease-out);
+      }
+
+      .brand-wordmark {
+        display: inline;
+        line-height: 1;
+        transition: text-shadow 220ms var(--ease-out);
+      }
+
+      .brand-q-mark {
+        display: inline-block;
+        width: 0.94em;
+        height: 0.94em;
+        vertical-align: -0.15em;
+        margin: 0 -0.02em 0 0.01em;
+        overflow: visible;
+        transition: filter 220ms var(--ease-out);
+      }
+
+      .brand-trigger:hover img,
+      .brand-trigger:focus-visible img {
+        filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.42));
+      }
+
+      .brand-trigger:hover .brand-q-mark,
+      .brand-trigger:focus-visible .brand-q-mark {
+        filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.65));
+      }
+
+      .brand-trigger:hover .brand-wordmark,
+      .brand-trigger:focus-visible .brand-wordmark {
+        text-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
       }
 
       .header-unlock-link {
         display: inline-flex;
         align-items: center;
-        min-height: 40px;
-        padding: 4px 2px;
+        justify-content: center;
+        gap: 7px;
+        min-height: 34px;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 7px;
+        background: transparent;
         color: var(--text-muted);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.01em;
         text-decoration: none;
@@ -252,13 +662,15 @@
         flex-shrink: 0;
         transition:
           color 180ms var(--ease-out),
-          text-shadow 180ms var(--ease-out),
+          border-color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out),
           transform 140ms var(--ease-out);
       }
 
       .header-unlock-link:hover {
         color: var(--accent-cyan);
-        text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+        border-color: rgba(0, 240, 255, 0.35);
+        background: rgba(0, 240, 255, 0.04);
       }
 
       .header-unlock-link:active {
@@ -274,6 +686,255 @@
       .unlock-label-desktop {
         display: none;
         white-space: nowrap;
+      }
+
+      .header-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .header-explorer-link {
+        display: none;
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 4px 2px;
+        color: var(--text-muted);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          color 180ms var(--ease-out),
+          text-shadow 180ms var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+
+      .header-explorer-link:hover {
+        color: var(--accent-cyan);
+        text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+      }
+
+      .header-explorer-link:active {
+        transform: scale(0.97);
+      }
+
+      .header-action-icon {
+        display: block;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .header-actions-divider {
+        display: none;
+        width: 1px;
+        height: 14px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12) 0%,
+          rgba(0, 240, 255, 0.26) 50%,
+          rgba(255, 255, 255, 0.12) 100%
+        );
+      }
+
+      /* Mobile Header Settings Gear Dropdown (<= 767px) */
+      .app-header:has(.header-mobile-menu[open]) {
+        z-index: 60;
+      }
+
+      .header-mobile-menu {
+        position: static;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .header-menu-toggle {
+        position: relative;
+        z-index: 62;
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        user-select: none;
+        transition:
+          color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+
+      .header-menu-toggle::-webkit-details-marker {
+        display: none;
+      }
+
+      .header-menu-toggle:hover,
+      .header-mobile-menu[open] > .header-menu-toggle {
+        color: var(--accent-cyan);
+        border-color: rgba(0, 240, 255, 0.32);
+      }
+
+      .header-menu-toggle:active {
+        transform: scale(0.95);
+      }
+
+      .header-menu-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(0, 0, 0, 0.62);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+      }
+
+      .header-menu-drawer {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: max(16px, env(safe-area-inset-right));
+        z-index: 61;
+        min-width: 236px;
+        max-height: calc(100dvh - 84px);
+        overflow-y: auto;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        background-color: #0a0a0a;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.94);
+      }
+
+      .header-menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 160ms var(--ease-out),
+          color 160ms var(--ease-out);
+      }
+
+      .header-menu-item:hover,
+      .header-menu-item:active {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: var(--accent-cyan);
+      }
+
+      .header-menu-ext {
+        font-size: 12px;
+        color: var(--text-muted);
+        transition: color 160ms var(--ease-out);
+      }
+
+      .header-menu-item:hover .header-menu-ext,
+      .header-menu-item:active .header-menu-ext {
+        color: var(--accent-cyan);
+      }
+
+      .header-menu-divider {
+        height: 1px;
+        margin: 4px 10px;
+        background-color: rgba(255, 255, 255, 0.08);
+        flex-shrink: 0;
+      }
+
+      .header-menu-token {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px 14px 10px;
+      }
+
+      .header-menu-token-label {
+        font-family: var(--font-sans);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+      }
+
+      .header-menu-token-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .header-menu-token-id {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        border-bottom: 1px dotted rgba(180, 190, 206, 0.35);
+        transition:
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .header-menu-token-id:hover,
+      .header-menu-token-id:focus-visible {
+        color: var(--accent-cyan);
+        border-bottom-color: rgba(0, 240, 255, 0.65);
+      }
+
+      .btq-copy-btn.header-menu-token-copy {
+        min-height: 28px;
+        min-width: 54px;
+        padding: 4px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .btq-copy-btn.header-menu-token-copy:hover,
+      .btq-copy-btn.header-menu-token-copy.copied {
+        border-color: rgba(0, 240, 255, 0.45);
+        background: rgba(0, 240, 255, 0.06);
+        color: var(--accent-cyan);
+      }
+
+      .header-menu-item--accent {
+        color: #00f0ff;
+        font-weight: 600;
+      }
+
+      .header-menu-item--accent:hover,
+      .header-menu-item--accent:active {
+        background-color: rgba(0, 240, 255, 0.08);
+        color: #00f0ff;
       }
 
       /* ==========================================================================
@@ -293,7 +954,8 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 16px 20px;
+        padding: calc(64px + env(safe-area-inset-top) + 12px) 20px
+          calc(72px + env(safe-area-inset-bottom) + 20px);
         scrollbar-width: thin;
         scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
       }
@@ -528,42 +1190,49 @@
           0 0 16px rgba(0, 240, 255, 0.35);
       }
 
-      /* Home Primary CTA ("Get My First Wallet →"): Vibrant Cyan Default -> Metallic Silver Hover */
-      #btn-get-wallet {
+      /* Primary Cyan Glowing CTAs ("Get My First Wallet →" & Post-Wallet "Get Bitqoin (BTQ) →") */
+      #btn-get-wallet,
+      #view-post-wallet .cta-primary {
         border-color: #00f0ff;
-        background: linear-gradient(180deg, #24f4ff 0%, #00f0ff 55%, #00c8d8 100%);
+        background: #00f0ff;
         color: #000000;
         text-decoration: none;
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.55),
           0 4px 0 #009fb0,
-          0 0 26px rgba(0, 240, 255, 0.4);
+          0 0 26px rgba(0, 240, 255, 0.42);
       }
 
-      #btn-get-wallet::before {
-        background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 55%, #94a3b8 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      #btn-get-wallet::before,
+      #view-post-wallet .cta-primary::before {
+        background: #33f3ff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
         opacity: 0;
       }
 
-      #btn-get-wallet:hover {
+      #btn-get-wallet:hover,
+      #view-post-wallet .cta-primary:hover {
+        background: #33f3ff;
         color: #000000;
-        border-color: #cbd5e1;
+        border-color: #33f3ff;
+        transform: translateY(-1px);
         box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.75),
-          0 4px 0 #64748b,
-          0 0 24px rgba(203, 213, 225, 0.32);
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 5px 0 #00b4c4,
+          0 0 38px rgba(0, 240, 255, 0.68);
       }
 
-      #btn-get-wallet:hover::before {
+      #btn-get-wallet:hover::before,
+      #view-post-wallet .cta-primary:hover::before {
         opacity: 1;
       }
 
-      #btn-get-wallet:active {
+      #btn-get-wallet:active,
+      #view-post-wallet .cta-primary:active {
         transform: translateY(2px);
         box-shadow:
-          0 1px 0 #64748b,
-          0 0 16px rgba(203, 213, 225, 0.25);
+          0 1px 0 #009fb0,
+          0 0 18px rgba(0, 240, 255, 0.45);
       }
 
       .cta-arrow {
@@ -649,9 +1318,61 @@
         padding: 10px 0 36px;
       }
 
+      /* Constrained scroll box strictly between fixed header (64px) and mobile dock (72px) on non-home scrollable views */
+      #center-stage > .view--doc:not(#view-btq) {
+        position: fixed;
+        top: 64px;
+        top: calc(64px + env(safe-area-inset-top));
+        bottom: 72px;
+        bottom: calc(72px + env(safe-area-inset-bottom));
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        margin: 0;
+        z-index: 30;
+        background-color: #000000;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        padding-top: 24px;
+        padding-bottom: 32px;
+        padding-left: max(20px, calc(50% - 380px));
+        padding-right: max(20px, calc(50% - 380px));
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+      }
+
+      #center-stage > .view--doc:not(#view-btq) > * {
+        flex-shrink: 0;
+      }
+
+      #center-stage > .view--doc:not(#view-btq)::-webkit-scrollbar {
+        width: 4px;
+      }
+
+      #center-stage > .view--doc:not(#view-btq)::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      #center-stage > .view--doc:not(#view-btq)::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+      }
+
       #center-stage > .view--narrow {
         max-width: 620px;
       }
+
+      #center-stage > .view--doc.view--narrow:not(#view-btq) {
+        max-width: none;
+        padding-left: max(20px, calc(50% - 310px));
+        padding-right: max(20px, calc(50% - 310px));
+      }
+
+      /* Header is now identically fixed across all views via .app-header */
 
       .view-back-link {
         display: inline-flex;
@@ -678,6 +1399,131 @@
 
       .view-back-link:active {
         transform: scale(0.96);
+      }
+
+      .subpage-nav {
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 48px 0 0;
+        padding: 24px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* Standardize bottom spacing & remove double divider lines above .subpage-nav across all 8 sub-pages */
+      #view-why .compare-columns,
+      #view-how .steps-list,
+      #view-how .info-links-section,
+      #view-docs > .docs-list:last-of-type,
+      #view-faq .faq-list,
+      #view-faq .mobile-proof-section,
+      #view-token .ecosystem-section,
+      #view-news .news-list,
+      #view-about .wp-body,
+      #view-contact #btq-contact-form,
+      #view-contact .view-cta-row,
+      #view-contact #contact-confirmation {
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      #view-how .step-item:last-child,
+      #view-docs > .docs-list:last-of-type > .docs-item:last-child,
+      #view-faq .faq-item:last-child,
+      #view-news .news-item:last-child,
+      #view-about .wp-section:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      #view-faq .faq-item:last-child .faq-answer {
+        padding-bottom: 0;
+      }
+
+      .subpage-nav-btn {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        min-height: 48px;
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        text-align: left;
+        cursor: pointer;
+        transition:
+          color 160ms var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+
+      .subpage-nav-btn--next {
+        margin-left: auto;
+        align-items: flex-end;
+        text-align: right;
+      }
+
+      .subpage-nav-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        line-height: 1.2;
+      }
+
+      .subpage-nav-title {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: #ffffff;
+        line-height: 1.3;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .subpage-nav-btn:hover .subpage-nav-title,
+      .subpage-nav-btn:focus-visible .subpage-nav-title {
+        color: var(--accent-cyan);
+      }
+
+      .subpage-nav-btn:focus-visible {
+        outline: 1px solid var(--accent-cyan);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .subpage-nav-btn:active {
+        transform: scale(0.97);
+      }
+
+      @media (max-width: 767px) {
+        .subpage-nav {
+          flex-direction: row;
+          align-items: stretch;
+          justify-content: space-between;
+          gap: 12px;
+          margin: 40px 0 0;
+          padding: 20px 0 0;
+        }
+
+        .subpage-nav-btn {
+          min-height: 48px;
+          max-width: 48%;
+          padding: 6px 0;
+        }
+
+        .subpage-nav-btn--next {
+          margin-left: auto;
+          align-items: flex-end;
+          text-align: right;
+        }
+
+        .subpage-nav-title {
+          font-size: 13.5px;
+        }
       }
 
       .view-heading {
@@ -797,6 +1643,59 @@
         align-items: center;
       }
 
+      /* Ecosystem Overview Table (#view-how) */
+      .ecosystem-section {
+        width: 100%;
+        margin: 26px 0 24px;
+      }
+
+      .ecosystem-heading {
+        margin: 0 0 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+      }
+
+      .ecosystem-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #000000;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .ecosystem-table th,
+      .ecosystem-table td {
+        padding: 11px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.5;
+      }
+
+      .ecosystem-table tr:last-child th,
+      .ecosystem-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .ecosystem-table th {
+        width: 36%;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .ecosystem-table td {
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+
       /* ==========================================================================
          Docs (#view-docs), Quantum Threat News (#view-news), Contact (#view-contact),
          and Mobile Info Links (#view-how)
@@ -913,6 +1812,119 @@
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--accent-cyan);
+        scroll-margin-top: 12px;
+      }
+
+      .docs-jump-row {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin: -10px 0 22px;
+      }
+
+      .docs-jump-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.03);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out),
+          background-color 160ms var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+
+      .docs-jump-pill:hover,
+      .docs-jump-pill:focus-visible {
+        color: var(--accent-cyan);
+        border-color: rgba(0, 240, 255, 0.55);
+        background: rgba(0, 240, 255, 0.06);
+        outline: none;
+      }
+
+      .docs-jump-pill:active {
+        transform: scale(0.97);
+      }
+
+      #view-docs .docs-section-heading:first-of-type {
+        margin-top: 4px;
+      }
+
+      #view-docs .docs-item {
+        padding: 13px 0;
+      }
+
+      #view-docs .docs-item-header {
+        margin-bottom: 4px;
+      }
+
+      #view-whitepaper .wp-section:last-child,
+      #view-doc-xmss .wp-section:last-child,
+      #view-doc-airgap .wp-section:last-child,
+      #view-doc-beginners .wp-section:last-child,
+      #view-doc-disclosures .wp-section:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .doc-reader-nav {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 48px 0 0;
+        padding: 24px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .doc-reader-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 8px 0;
+        border: 0;
+        background: transparent;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          color 160ms var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+
+      .doc-reader-nav-btn:hover,
+      .doc-reader-nav-btn:focus-visible {
+        color: var(--accent-cyan);
+      }
+
+      .doc-reader-nav-btn:focus-visible {
+        outline: 1px solid var(--accent-cyan);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .doc-reader-nav-btn:active {
+        transform: scale(0.97);
       }
 
       /* Whitepaper View (#view-whitepaper) */
@@ -1038,6 +2050,20 @@
         color: var(--accent-cyan);
         word-break: break-all;
         overflow-wrap: anywhere;
+      }
+
+      .wp-inline-link {
+        color: var(--accent-cyan);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+        transition:
+          opacity 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .wp-inline-link:hover {
+        opacity: 0.85;
+        border-bottom-color: var(--accent-cyan);
       }
 
       .news-date {
@@ -2721,23 +3747,26 @@
 
       /* ==========================================================================
          3A. Mobile Bottom Navigation Dock (max-width: 767px)
-         Tinder-style 5-tab icon dock with safe-area padding
+         4-tab icon dock with safe-area padding
          ========================================================================== */
       .mobile-tab-bar {
-        position: relative;
-        z-index: 30;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
         flex-shrink: 0;
         width: 100%;
+        height: calc(72px + env(safe-area-inset-bottom));
+        min-height: 72px;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        align-items: stretch;
-        background: var(--dock-bg);
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
-        border-top: 1px solid var(--hairline);
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        background: #000000;
+        border-top: none;
         padding-top: 4px;
         padding-right: env(safe-area-inset-right);
-        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
         padding-left: env(safe-area-inset-left);
       }
 
@@ -2754,11 +3783,21 @@
         background: transparent;
         color: var(--text-muted);
         font-family: var(--font-sans);
+        text-decoration: none;
         cursor: pointer;
         user-select: none;
+        outline: none;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
         transition:
           color 160ms var(--ease-out),
           transform 140ms var(--ease-out);
+      }
+
+      .mobile-tab:focus,
+      .mobile-tab:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
 
       .mobile-tab:active {
@@ -2780,6 +3819,11 @@
           transform 160ms var(--ease-out);
       }
 
+      .mobile-tab-icon--fill {
+        fill: currentColor;
+        stroke: none;
+      }
+
       .mobile-tab-label {
         font-size: 10px;
         font-weight: 500;
@@ -2790,13 +3834,18 @@
         transition: color 160ms var(--ease-out);
       }
 
+      .mobile-tab:hover .mobile-tab-icon,
+      .mobile-tab:hover .mobile-tab-label {
+        color: var(--accent-cyan);
+      }
+
       .mobile-tab.active .mobile-tab-icon {
         color: var(--accent-cyan);
         filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.35));
       }
 
       .mobile-tab.active .mobile-tab-label {
-        color: var(--text-primary);
+        color: var(--accent-cyan);
         font-weight: 600;
       }
 
@@ -2828,12 +3877,18 @@
          ========================================================================== */
       .desktop-footer {
         display: none;
-        position: relative;
-        z-index: 20;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
         flex-shrink: 0;
         width: 100%;
+        height: 135px;
+        background: #000000;
+        border-top: none;
         text-align: center;
-        padding: 8px 32px 14px;
+        padding: 6px 32px;
       }
 
       .desktop-footer-inner {
@@ -2929,6 +3984,7 @@
         font-family: var(--font-sans);
         font-size: 12.5px;
         font-weight: 500;
+        text-decoration: none;
         cursor: pointer;
         white-space: nowrap;
         transition: color 160ms var(--ease-out);
@@ -2963,20 +4019,128 @@
         font-weight: 600;
       }
 
+      .footer-github-link--inline {
+        margin: 0;
+        padding: 2px 3px;
+        border-radius: 4px;
+      }
+
+      .footer-github-link--inline .footer-github-icon {
+        width: 17px;
+        height: 17px;
+      }
+
+      .footer-token-row {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 2px 0 0;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.4;
+        color: var(--text-subtle);
+      }
+
+      .footer-token-label {
+        letter-spacing: 0.04em;
+        color: var(--text-subtle);
+      }
+
+      .footer-token-id {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        border-bottom: none;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .footer-token-id:hover,
+      .footer-token-id:focus-visible {
+        color: var(--accent-cyan);
+        border-bottom: none;
+      }
+
+      .btq-copy-btn.footer-token-copy {
+        min-height: 22px;
+        min-width: 0;
+        padding: 2px 8px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .btq-copy-btn.footer-token-copy:hover,
+      .btq-copy-btn.footer-token-copy.copied {
+        border-color: rgba(0, 240, 255, 0.45);
+        background: rgba(0, 240, 255, 0.06);
+        color: var(--accent-cyan);
+      }
+
+      /* Mobile-Only Home Footer (Token ID, icon-only GitHub, Mainnet notice) */
+      .mobile-home-footer {
+        width: 100%;
+        max-width: 360px;
+        margin-top: 24px;
+        padding: 14px 0 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+      }
+
       /* ==========================================================================
          Responsive Breakpoint (Desktop >= 768px)
          ========================================================================== */
       @media (min-width: 768px) {
         .app-header {
-          padding: 14px 36px 8px;
+          height: 72px;
+          min-height: 72px;
+          padding: 0 36px;
         }
 
         .brand-trigger {
           font-size: 19px;
         }
 
+        .brand-trigger img {
+          height: 36px;
+        }
+
         .header-unlock-link {
-          font-size: 14px;
+          min-height: 34px;
+          padding: 5px 12px;
+          font-size: 13px;
+        }
+
+        .mobile-home-footer {
+          display: none;
+        }
+
+        .header-actions {
+          gap: 16px;
+        }
+
+        .header-explorer-link {
+          display: inline-flex;
+        }
+
+        .header-actions-divider {
+          display: inline-block;
+        }
+
+        .header-mobile-menu {
+          display: none;
         }
 
         .unlock-label-mobile {
@@ -2993,20 +4157,31 @@
         }
 
         #center-stage {
-          padding: 8px 36px;
+          padding: 76px 36px 139px;
         }
 
         #center-stage > #view-home {
           padding: 0;
         }
 
-        /* Prevent header/footer overlap on all scrollable documentation & content views */
+        /* Constrained scroll box strictly between fixed header (72px) and fixed desktop footer (135px) */
         #center-stage > .view--doc:not(#view-btq) {
-          margin-top: 0;
-          margin-bottom: 0;
-          flex-shrink: 0;
-          padding-top: 28px;
-          padding-bottom: 140px;
+          position: fixed;
+          top: 72px;
+          bottom: 135px;
+          left: 0;
+          right: 0;
+          height: auto;
+          overflow-y: auto;
+          padding-top: 24px;
+          padding-bottom: 32px;
+          padding-left: max(36px, calc(50% - 380px));
+          padding-right: max(36px, calc(50% - 380px));
+        }
+
+        #center-stage > .view--doc.view--narrow:not(#view-btq) {
+          padding-left: max(36px, calc(50% - 310px));
+          padding-right: max(36px, calc(50% - 310px));
         }
 
         .cta-primary {
@@ -3028,10 +4203,20 @@
         .compare-columns {
           display: grid;
           grid-template-columns: 1fr 1fr;
+          align-items: start;
           gap: 0;
         }
 
+        .compare-col {
+          justify-content: flex-start;
+          align-items: flex-start;
+          margin-top: 0;
+          padding-top: 0;
+        }
+
         .compare-col:first-child {
+          margin-top: 0;
+          padding-top: 0;
           padding-right: 36px;
         }
 
@@ -3044,6 +4229,8 @@
         }
 
         .compare-title {
+          margin: 0;
+          padding: 0;
           font-size: 17.5px;
         }
 
@@ -3063,6 +4250,19 @@
 
         .faq-answer {
           font-size: 15px;
+        }
+
+        #view-faq .faq-item:last-child {
+          border-bottom: none;
+        }
+
+        #view-faq .faq-item:last-child .faq-answer {
+          padding-bottom: 0;
+        }
+
+        #view-faq .faq-item:last-child:not(.open) .faq-trigger {
+          padding-bottom: 0;
+          min-height: 0;
         }
 
         .mobile-proof-section,
@@ -3102,7 +4302,9 @@
         }
 
         #center-stage > #view-token {
-          max-width: 680px;
+          max-width: none;
+          padding-left: max(36px, calc(50% - 340px));
+          padding-right: max(36px, calc(50% - 340px));
         }
 
         #view-token .btq-address-row {
@@ -3125,11 +4327,85 @@
         }
 
         .desktop-footer {
-          display: block;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 50;
+          height: 135px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          background: #000000;
+          border-top: none;
+          padding: 6px 32px;
+        }
+      }
+
+      /* Tablet-Only Scrollless 1-Screen Home View (768px - 1024px) */
+      @media (min-width: 768px) and (max-width: 1024px) {
+        html,
+        body,
+        .app-shell {
+          height: 100dvh;
+          max-height: 100dvh;
+          overflow: hidden;
+        }
+
+        .app-header {
+          flex-shrink: 0;
+          height: 72px;
+          min-height: 72px;
+          padding: 0 36px;
+        }
+
+        .desktop-footer {
+          flex-shrink: 0;
+          height: 135px;
+          padding: 6px 32px;
+        }
+
+        #center-stage:has(#view-home.active) {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          overflow: hidden;
+          padding: 88px 28px 151px;
+        }
+
+        #center-stage > #view-home.active {
+          margin: auto 0;
+          justify-content: center;
+        }
+
+        #view-home .hero-title {
+          font-size: clamp(2.4rem, 5.8vw, 3.25rem);
+          margin-bottom: 14px;
+        }
+
+        #view-home .hero-subtitle {
+          font-size: 1rem;
+          margin-bottom: 20px;
+        }
+
+        .home-proof-section {
+          margin-top: 32px;
+          margin-bottom: 12px;
+          max-width: 600px;
+        }
+
+        .proof-vault-center .vault-3d-mount {
+          width: clamp(190px, 28vw, 235px);
+          height: clamp(135px, 18dvh, 175px);
         }
       }
 
       @media (max-width: 767px) {
+        .header-unlock-link {
+          display: none;
+        }
+
         .mobile-hide-btq-cta {
           display: none !important;
         }
@@ -3157,7 +4433,7 @@
         }
 
         .vault-emblem {
-          margin: 20px 0 22px;
+          margin: 14px 0 8px;
           padding: 4px 10px;
         }
 
@@ -3195,22 +4471,164 @@
           aria-label="Bitqoin Home"
         >
           <img
-            src="/logo.png"
+            src="./logo.png"
             alt="Bitqoin"
-            style="height:26px;width:auto;"
+            decoding="async"
           />
-          <span>Bitqoin</span>
+          <span class="brand-wordmark">Bit<svg class="brand-q-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
         </button>
 
-        <a
-          href="https://wallet.bitqoin.cc"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="header-unlock-link"
-        >
-          <span class="unlock-label-mobile">Unlock Wallet →</span>
-          <span class="unlock-label-desktop">Unlock Existing Wallet →</span>
-        </a>
+        <div class="header-actions">
+          <a
+            href="https://explorer.bitqoin.cc"
+            class="header-explorer-link"
+          >
+            <svg
+              class="header-action-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.65" y1="16.65" x2="21" y2="21" />
+            </svg>
+            <span>Explorer</span>
+          </a>
+
+          <span class="header-actions-divider" aria-hidden="true"></span>
+
+          <a
+            href="https://wallet.bitqoin.cc"
+            class="header-unlock-link"
+          >
+            <svg
+              class="header-action-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 9.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2.5" />
+              <rect x="15" y="9.5" width="6" height="5" rx="1.25" />
+              <circle cx="17.75" cy="12" r="0.75" fill="currentColor" stroke="none" />
+            </svg>
+            <span>My Wallet</span>
+          </a>
+
+          <details id="header-mobile-menu" class="header-mobile-menu">
+            <summary class="header-menu-toggle" aria-label="Settings and Menu">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
+              </svg>
+            </summary>
+            <div
+              class="header-menu-backdrop"
+              aria-hidden="true"
+              onclick="this.parentElement.removeAttribute('open')"
+            ></div>
+            <nav class="header-menu-drawer" aria-label="Mobile Navigation">
+              <button
+                type="button"
+                class="header-menu-item"
+                onclick="showView('view-why');var v=document.getElementById('view-why');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');"
+              >
+                Why Quantum-Safe
+              </button>
+              <button
+                type="button"
+                class="header-menu-item"
+                onclick="showView('view-how');var v=document.getElementById('view-how');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');"
+              >
+                How It Works
+              </button>
+              <button
+                type="button"
+                class="header-menu-item"
+                onclick="showView('view-token');var v=document.getElementById('view-token');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');"
+              >
+                Token
+              </button>
+              <button
+                type="button"
+                class="header-menu-item"
+                onclick="showView('view-news');var v=document.getElementById('view-news');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');"
+              >
+                News
+              </button>
+              <button
+                type="button"
+                class="header-menu-item"
+                onclick="showView('view-about');var v=document.getElementById('view-about');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');"
+              >
+                About
+              </button>
+              <button
+                type="button"
+                class="header-menu-item"
+                onclick="showView('view-contact');var v=document.getElementById('view-contact');if(v)v.scrollTop=0;this.closest('details').removeAttribute('open');"
+              >
+                Contact
+              </button>
+
+              <div class="header-menu-divider" role="separator"></div>
+
+              <a
+                class="header-menu-item"
+                href="https://github.com/bitqoin-cc"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="this.closest('details').removeAttribute('open');"
+              >
+                <span>GitHub</span>
+                <span class="header-menu-ext" aria-hidden="true">↗</span>
+              </a>
+
+              <div class="header-menu-token" aria-label="Official Bitqoin Token ID">
+                <span class="header-menu-token-label">BTQ Token ID</span>
+                <div class="header-menu-token-row">
+                  <a
+                    class="header-menu-token-id"
+                    href="https://explorer.bitqoin.cc"
+                    title="View BTQ Token on Bitqoin Explorer"
+                    onclick="this.closest('details').removeAttribute('open');"
+                  >359d31…bf7640</a>
+                  <button
+                    type="button"
+                    class="btq-copy-btn header-menu-token-copy"
+                    data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
+                    aria-label="Copy full Bitqoin Token ID"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </nav>
+          </details>
+        </div>
       </header>
 
       <!-- Center Stage Views -->
@@ -3234,23 +4652,12 @@
           </h1>
 
           <p class="hero-subtitle">
-            Free, MIT open-source wallet built on the U.S. government’s quantum-resistant standard.
+            Free, <span class="mobile-only-inline">non-custodial, </span>MIT open-source wallet
+            built on the U.S. government’s quantum-resistant standard.
           </p>
-
-          <button
-            type="button"
-            id="btn-vault-emblem"
-            class="vault-emblem"
-            aria-label="Create New Wallet"
-          >
-            <div class="vault-glow" aria-hidden="true"></div>
-            <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"></div>
-          </button>
 
           <a
             href="https://wallet.bitqoin.cc"
-            target="_blank"
-            rel="noopener noreferrer"
             id="btn-get-wallet"
             class="cta-primary"
           >
@@ -3258,13 +4665,133 @@
             <span class="cta-arrow" aria-hidden="true">→</span>
           </a>
 
+          <button
+            type="button"
+            class="mobile-proof-cta"
+            onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+          >
+            Proof of Quantum Resistance
+          </button>
+
           <p class="trust-strip">
-            <span class="trust-item">100% Client-Side</span>
+            <span class="trust-item">Non-custodial</span>
             <span class="trust-sep" aria-hidden="true">·</span>
-            <span class="trust-item">Zero App Installs</span>
+            <span class="trust-item">No installation</span>
             <span class="trust-sep" aria-hidden="true">·</span>
-            <span class="trust-item">Air-Gap · Works Offline</span>
+            <span class="trust-item">Works offline</span>
           </p>
+
+          <div class="home-proof-section" aria-label="Proof of Quantum Resistance">
+            <p class="home-proof-heading">Proof of Quantum Resistance</p>
+
+            <div class="proof-orbit" role="list">
+              <!-- Top: NIST SP 800-208 -->
+              <div class="proof-node proof-node--top" role="listitem">
+                <a
+                  class="home-proof-link"
+                  href="https://csrc.nist.gov/pubs/sp/800/208/final"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  NIST SP 800-208
+                </a>
+                <span class="proof-connector proof-connector--v-down" aria-hidden="true"></span>
+              </div>
+
+              <!-- Left: IETF RFC 8391 (right-aligned) -->
+              <div class="proof-node proof-node--left" role="listitem">
+                <a
+                  class="home-proof-link"
+                  href="https://datatracker.ietf.org/doc/html/rfc8391"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  IETF RFC 8391
+                </a>
+                <span class="proof-connector proof-connector--h-right" aria-hidden="true"></span>
+              </div>
+
+              <!-- Center: Spinning 3D Vault / Safebox -->
+              <div class="proof-vault-center">
+                <button
+                  type="button"
+                  id="btn-vault-emblem"
+                  class="vault-emblem"
+                  aria-label="Open Documentation"
+                  title="Open Documentation"
+                >
+                  <div class="vault-glow" aria-hidden="true"></div>
+                  <div id="vault-3d-mount" class="vault-3d-mount" aria-hidden="true"></div>
+                </button>
+              </div>
+
+              <!-- Right: Protocol Audits (left-aligned) -->
+              <div class="proof-node proof-node--right" role="listitem">
+                <span class="proof-connector proof-connector--h-left" aria-hidden="true"></span>
+                <a
+                  class="home-proof-link"
+                  href="https://github.com/theQRL/audits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Protocol Audits
+                </a>
+              </div>
+
+              <!-- Bottom: XMSS Spec -->
+              <div class="proof-node proof-node--bottom" role="listitem">
+                <span class="proof-connector proof-connector--v-up" aria-hidden="true"></span>
+                <a
+                  class="home-proof-link"
+                  href="https://github.com/XMSS/xmss-reference"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  XMSS Spec
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile-Only Home Footer (Token ID, Icon-Only GitHub & Mainnet Notice) -->
+          <div class="mobile-home-footer" aria-label="Token Verification and Repository">
+            <a
+              class="footer-github-link footer-github-link--inline"
+              href="https://github.com/bitqoin-cc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <svg class="footer-github-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+            </a>
+
+            <div class="footer-token-row" aria-label="Official Bitqoin Token ID">
+              <span class="footer-token-label">Asset ID</span>
+              <a
+                class="footer-token-id"
+                href="https://explorer.bitqoin.cc"
+                title="View BTQ Token on Bitqoin Explorer"
+              >359d31…bf7640</a>
+              <button
+                type="button"
+                class="btq-copy-btn footer-token-copy"
+                data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
+                aria-label="Copy full Bitqoin Token ID"
+              >
+                Copy
+              </button>
+            </div>
+
+            <p class="footer-notice">
+              Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid
+              addresses start with <code>Q</code>).
+            </p>
+          </div>
         </section>
 
         <!-- Post-Wallet Handoff View (Hidden Initially) -->
@@ -3272,19 +4799,14 @@
           id="view-post-wallet"
           class="view"
           aria-hidden="true"
-          aria-label="Fund Your Quantum Vault"
+          aria-label="Get Bitqoin (BTQ)"
         >
           <svg class="handoff-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" />
             <path d="M9.2 12.25 11.2 14.25l3.9-4.3" />
           </svg>
 
-          <h2 class="handoff-title">Vault Ready? Fund It with Bitqoin (BTQ).</h2>
-
-          <p class="hero-subtitle">
-            Copy your new 79-character <span class="mono-highlight">Q...</span> address from your
-            wallet tab and acquire native post-quantum BTQ on QRL Mainnet.
-          </p>
+          <h2 class="handoff-title">Your Quantum Crypto Wallet Ready? Get Bitqoin (BTQ).</h2>
 
           <button
             type="button"
@@ -3315,7 +4837,7 @@
             class="view-back-link"
             onclick="showView('view-home')"
           >
-            ← Back
+            ← Home
           </button>
 
           <h2 class="view-heading">Why Legacy Wallets Are Exposed</h2>
@@ -3337,13 +4859,26 @@
                 Bitqoin (NIST SP 800-208 XMSS)
               </h3>
               <p class="compare-body">
-                Uses stateful hash-based one-time signatures
-                (<span class="inline-code">SHA2-256</span>). Every send burns a single-use security
+                Uses NIST SP 800-208–approved stateful hash-based one-time signatures
+                (<span class="inline-code">SHAKE_128</span>,
+                <span class="inline-code">SHAKE_256</span>, or
+                <span class="inline-code">SHA2-256</span>). Every send burns a single-use security
                 stamp (<span class="inline-code inline-code--emerald">1,024</span> stamps per
-                wallet), protecting your assets against both classical and quantum attacks.
+                default wallet), protecting your assets against both classical and quantum attacks.
               </p>
             </article>
           </div>
+
+          <nav class="subpage-nav" aria-label="Page Navigation">
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-how')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">How It Works →</span>
+            </button>
+          </nav>
         </section>
 
         <!-- Educational View 2: How It Works (Hidden Initially) -->
@@ -3358,10 +4893,10 @@
             class="view-back-link"
             onclick="showView('view-home')"
           >
-            ← Back
+            ← Home
           </button>
 
-          <h2 class="view-heading">Create Your Wallet in 3 Steps</h2>
+          <h2 class="view-heading">Create Your Post-Quantum Wallet</h2>
 
           <ol class="steps-list">
             <li class="step-item">
@@ -3390,45 +4925,30 @@
               </h3>
               <p class="step-desc">
                 Copy your 79-character <span class="mono-highlight">Q...</span> address to receive
-                native post-quantum Bitqoin (<span class="inline-code">BTQ</span>) on QRL Mainnet.
+                native post-quantum Bitqoin (<span class="inline-code">BTQ</span>) on Quantum
+                Resistant Ledger mainnet.
               </p>
             </li>
           </ol>
 
-          <div class="view-cta-row mobile-hide-btq-cta">
+          <nav class="subpage-nav" aria-label="Page Navigation">
             <button
               type="button"
-              class="cta-primary"
-              onclick="showView('view-btq')"
+              class="subpage-nav-btn"
+              onclick="showView('view-why')"
             >
-              Get Bitqoin (BTQ) →
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← Why Quantum-Safe</span>
             </button>
-          </div>
-
-          <!-- Mobile-Only Resource & Info Links (max-width: 767px) -->
-          <div class="info-links-section" aria-label="More Resources">
-            <h3 class="info-links-heading">Resources &amp; Updates</h3>
-            <ul class="info-links-list">
-              <li>
-                <button type="button" class="info-link-btn" data-target="view-news">
-                  <span>Quantum Threat News</span>
-                  <span class="info-link-arrow" aria-hidden="true">→</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="info-link-btn" data-target="view-docs">
-                  <span>Docs</span>
-                  <span class="info-link-arrow" aria-hidden="true">→</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="info-link-btn" data-target="view-contact">
-                  <span>Contact Us</span>
-                  <span class="info-link-arrow" aria-hidden="true">→</span>
-                </button>
-              </li>
-            </ul>
-          </div>
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-docs')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">Docs →</span>
+            </button>
+          </nav>
         </section>
 
         <!-- Educational View 3: FAQ (Hidden Initially) -->
@@ -3443,7 +4963,7 @@
             class="view-back-link"
             onclick="showView('view-home')"
           >
-            ← Back
+            ← Home
           </button>
 
           <h2 class="view-heading">Frequently Asked Questions</h2>
@@ -3537,65 +5057,65 @@
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
                     Bitqoin runs natively on Quantum Resistant Ledger Mainnet using NIST SP 800-208
-                    / IETF RFC 8391 XMSS (<span class="inline-code">SHA2-256</span>), independently
-                    audited by X41 D-Sec and Red4Sec. All verification links are accessible in the
-                    site footer (and right below on mobile).
+                    / IETF RFC 8391 XMSS with three post-quantum hash functions
+                    (<span class="inline-code">SHAKE_128</span>,
+                    <span class="inline-code">SHAKE_256</span>, and
+                    <span class="inline-code">SHA2-256</span>), independently audited by X41 D-Sec
+                    and Red4Sec. The Web Wallet (<span class="inline-code">wallet.bitqoin.cc</span>)
+                    defaults to <span class="inline-code">SHAKE_128</span> and the Offline Wallet
+                    Generator defaults to <span class="inline-code">SHAKE_256</span>, while you can
+                    choose any of the three when creating a new wallet. All verification links are
+                    accessible in the site footer (and right below on mobile).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-5"
+              >
+                <span>What happens to BTQ when QRL 2.0 launches?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-panel-5">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Bitqoin (BTQ) currently runs natively on QRL 1.x Mainnet. QRL 2.0 (Project Zond)
+                    is currently in public testnet with no confirmed mainnet launch date. Once QRL
+                    2.0 Mainnet is live and audited, we intend to evaluate and support an optional
+                    1:1 migration path for BTQ holders—subject to technical feasibility, security
+                    reviews, and QRL&#39;s final mainnet specifications, with no guaranteed timeline
+                    or obligation.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Mobile-Only Proof of Quantum Resistance Section (max-width: 767px) -->
-          <div class="mobile-proof-section" aria-label="Proof of Quantum Resistance">
-            <h3 class="mobile-proof-heading">Proof of Quantum Resistance</h3>
-            <ul class="mobile-proof-list">
-              <li>
-                <a
-                  class="mobile-proof-link"
-                  href="https://csrc.nist.gov/pubs/sp/800/208/final"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>NIST SP 800-208</span>
-                  <span class="mobile-proof-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="mobile-proof-link"
-                  href="https://datatracker.ietf.org/doc/html/rfc8391"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>IETF RFC 8391</span>
-                  <span class="mobile-proof-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="mobile-proof-link"
-                  href="https://github.com/theQRL/audits"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Protocol Audits</span>
-                  <span class="mobile-proof-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="mobile-proof-link"
-                  href="https://github.com/bitqoin-cc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>GitHub</span>
-                  <span class="mobile-proof-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+          <nav class="subpage-nav" aria-label="Page Navigation">
+            <button
+              type="button"
+              class="subpage-nav-btn"
+              onclick="showView('view-docs')"
+            >
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← Docs</span>
+            </button>
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-token')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">Token →</span>
+            </button>
+          </nav>
         </section>
 
         <!-- Dedicated Token Info View: Bitqoin (BTQ) (Hidden Initially) -->
@@ -3610,13 +5130,14 @@
             class="view-back-link"
             onclick="showView('view-home')"
           >
-            ← Back
+            ← Home
           </button>
 
           <h2 class="view-heading">Bitqoin (BTQ)</h2>
 
           <p class="btq-header-meta">
-            21,000,000 fixed supply · 8 decimals · Native Quantum Resistant Ledger Mainnet asset.
+            Bitcoin’s core idea (21M fixed supply, store of value) rebuilt on a quantum-resistant
+            ledger.
           </p>
 
           <!-- Official Bitqoin (BTQ) Token ID (Genesis TX Hash) Bar -->
@@ -3637,30 +5158,62 @@
               </button>
             </div>
             <div class="btq-token-note">
-              <span>Native protocol-level Quantum Resistant Token (QRT) on Quantum Resistant Ledger Mainnet</span>
+              <span>Native protocol-level Quantum Resistant Token (QRT) on Mainnet</span>
               <span>Zero mutable smart-contract attack surface</span>
               <span>Secured by Quantum Resistant Ledger Audited Base Layer.</span>
             </div>
           </div>
 
-          <div class="view-cta-row mobile-hide-btq-cta">
+          <div class="ecosystem-section" aria-label="Ecosystem Overview">
+            <h3 class="ecosystem-heading">Ecosystem Overview</h3>
+            <table class="ecosystem-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Bitqoin (BTQ)</th>
+                  <td>The post-quantum digital asset (fixed 21,000,000 supply)</td>
+                </tr>
+                <tr>
+                  <th scope="row">QRL Mainnet</th>
+                  <td>The underlying quantum-resistant blockchain</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bitqoin Wallet</th>
+                  <td>The open-source web &amp; offline wallet used to store and manage BTQ</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bitqoin Explorer</th>
+                  <td>The block explorer used to verify BTQ balances and on-chain transactions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="subpage-nav" aria-label="Page Navigation">
             <button
               type="button"
-              class="cta-primary"
-              onclick="showView('view-btq')"
+              class="subpage-nav-btn"
+              onclick="showView('view-faq')"
             >
-              <span>Buy Bitqoin (BTQ)</span>
-              <span class="cta-arrow" aria-hidden="true">→</span>
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← FAQ</span>
             </button>
-          </div>
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-news')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">News →</span>
+            </button>
+          </nav>
         </section>
 
-        <!-- Final View: Buy Bitqoin (BTQ) Checkout Wizard (Hidden Initially) -->
+        <!-- Final View: Get Bitqoin (BTQ) Checkout Wizard (Hidden Initially) -->
         <section
           id="view-btq"
           class="view view--doc view--narrow"
           aria-hidden="true"
-          aria-label="Buy Bitqoin (BTQ)"
+          aria-label="Get Bitqoin (BTQ)"
         >
           <div id="btq-wizard-chrome">
             <button
@@ -3671,7 +5224,7 @@
               ← Back
             </button>
 
-            <h2 class="view-heading">Buy Bitqoin (BTQ)</h2>
+            <h2 class="view-heading">Get Bitqoin (BTQ)</h2>
 
             <p class="btq-header-meta">
               Fulfilled directly to your Bitqoin wallet within 24 hours.
@@ -4923,10 +6476,136 @@
             class="view-back-link"
             onclick="showView('view-home')"
           >
-            ← Back
+            ← Home
           </button>
 
           <h2 class="view-heading">Docs</h2>
+
+          <div class="docs-jump-row" role="navigation" aria-label="Jump to Docs Section">
+            <button
+              type="button"
+              class="docs-jump-pill"
+              onclick="var t=document.getElementById('docs-heading-proof');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});"
+            >
+              Proof of Quantum Resistance (6)
+            </button>
+            <button
+              type="button"
+              class="docs-jump-pill"
+              onclick="var t=document.getElementById('docs-heading-guides');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});"
+            >
+              Guides &amp; Documentation (5)
+            </button>
+          </div>
+
+          <h3 id="docs-heading-proof" class="docs-section-heading">Proof of Quantum Resistance</h3>
+
+          <ul class="docs-list">
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://csrc.nist.gov/pubs/sp/800/208/final"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">NIST SP 800-208 — U.S. Government Standard</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Official NIST specification approving stateful hash-based XMSS signatures
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://datatracker.ietf.org/doc/html/rfc8391"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">IETF RFC 8391 — Internet Engineering Standard</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Peer-reviewed technical specification for XMSS &amp; WOTS+
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://github.com/theQRL/audits"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">Protocol Audits (Red4Sec &amp; X41 D-Sec)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Public third-party penetration tests and post-quantum cryptography code audits of
+                  the underlying QRL 1.x protocol
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://github.com/XMSS/xmss-reference"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">XMSS Spec (Reference Implementation)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Official XMSS &amp; XMSS^MT reference specification and source implementation by
+                  the RFC 8391 authors
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://explorer.bitqoin.cc"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">On-Chain BTQ Genesis Proof (Block #4461209)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Live QRL Mainnet block explorer record proving 21,000,000 BTQ minted at genesis
+                  with zero smart contracts
+                </p>
+              </a>
+            </li>
+
+            <li class="docs-item">
+              <a
+                class="docs-item-trigger"
+                href="https://github.com/bitqoin-cc"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="docs-item-header">
+                  <h4 class="docs-item-title">MIT Open-Source Code (GitHub)</h4>
+                  <span class="docs-status-tag">VERIFY ↗</span>
+                </div>
+                <p class="docs-item-desc">
+                  Publicly inspectable source code for both bitqoin.cc and wallet.bitqoin.cc
+                </p>
+              </a>
+            </li>
+          </ul>
+
+          <h3 id="docs-heading-guides" class="docs-section-heading">Guides &amp; Documentation</h3>
 
           <ul class="docs-list">
             <li class="docs-item">
@@ -4960,9 +6639,11 @@
                   <span class="docs-status-tag">READ →</span>
                 </div>
                 <p class="docs-item-desc">
-                  Technical overview of stateful hash-based one-time signatures
-                  (<span class="inline-code">SHA2-256</span>), Merkle tree height parameters, and
-                  OTS key-index tracking.
+                  Technical overview of NIST SP 800-208 stateful hash-based one-time signatures
+                  (<span class="inline-code">SHAKE_128</span>,
+                  <span class="inline-code">SHAKE_256</span>,
+                  <span class="inline-code">SHA2-256</span>), wallet defaults, Merkle tree height,
+                  and OTS key-index tracking.
                 </p>
               </button>
             </li>
@@ -5019,98 +6700,24 @@
             </li>
           </ul>
 
-          <h3 class="docs-section-heading">Cryptographic &amp; On-Chain Proof</h3>
-
-          <ul class="docs-list">
-            <li class="docs-item">
-              <a
-                class="docs-item-trigger"
-                href="https://csrc.nist.gov/pubs/sp/800/208/final"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="docs-item-header">
-                  <h4 class="docs-item-title">U.S. Government Standard (NIST SP 800-208)</h4>
-                  <span class="docs-status-tag">VERIFY ↗</span>
-                </div>
-                <p class="docs-item-desc">
-                  Official NIST specification approving stateful hash-based XMSS signatures
-                </p>
-              </a>
-            </li>
-
-            <li class="docs-item">
-              <a
-                class="docs-item-trigger"
-                href="https://www.rfc-editor.org/info/rfc8391/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="docs-item-header">
-                  <h4 class="docs-item-title">Internet Engineering Standard (IETF RFC 8391)</h4>
-                  <span class="docs-status-tag">VERIFY ↗</span>
-                </div>
-                <p class="docs-item-desc">
-                  Peer-reviewed technical specification for XMSS &amp; WOTS+
-                </p>
-              </a>
-            </li>
-
-            <li class="docs-item">
-              <a
-                class="docs-item-trigger"
-                href="https://github.com/theQRL/audits"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="docs-item-header">
-                  <h4 class="docs-item-title">
-                    Independent Security Audits (Red4Sec &amp; X41 D-Sec)
-                  </h4>
-                  <span class="docs-status-tag">VERIFY ↗</span>
-                </div>
-                <p class="docs-item-desc">
-                  Public third-party penetration tests and post-quantum cryptography code audits of
-                  the underlying QRL 1.x protocol
-                </p>
-              </a>
-            </li>
-
-            <li class="docs-item">
-              <a
-                class="docs-item-trigger"
-                href="https://explorer.theqrl.org/tx/359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="docs-item-header">
-                  <h4 class="docs-item-title">On-Chain BTQ Genesis Proof (Block #4461209)</h4>
-                  <span class="docs-status-tag">VERIFY ↗</span>
-                </div>
-                <p class="docs-item-desc">
-                  Live QRL Mainnet block explorer record proving 21,000,000 BTQ minted at genesis
-                  with zero smart contracts
-                </p>
-              </a>
-            </li>
-
-            <li class="docs-item">
-              <a
-                class="docs-item-trigger"
-                href="https://github.com/bitqoin-cc"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="docs-item-header">
-                  <h4 class="docs-item-title">MIT Open-Source Code (GitHub)</h4>
-                  <span class="docs-status-tag">VERIFY ↗</span>
-                </div>
-                <p class="docs-item-desc">
-                  Publicly inspectable source code for both bitqoin.cc and wallet.bitqoin.cc
-                </p>
-              </a>
-            </li>
-          </ul>
+          <nav class="subpage-nav" aria-label="Page Navigation">
+            <button
+              type="button"
+              class="subpage-nav-btn"
+              onclick="showView('view-how')"
+            >
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← How It Works</span>
+            </button>
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-faq')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">FAQ →</span>
+            </button>
+          </nav>
         </section>
 
         <!-- Whitepaper View: Bitqoin (BTQ) Whitepaper (Hidden Initially) -->
@@ -5148,6 +6755,10 @@
                 quantum-proof crypto already exists—and anyone can hold it today. No waiting on
                 years-long governance debates, no hoping legacy chains upgrade in time.
               </p>
+              <p class="wp-para">
+                Bitcoin’s core idea (21M fixed supply, store of value) rebuilt on a
+                quantum-resistant ledger.
+              </p>
             </article>
 
             <article class="wp-section">
@@ -5174,13 +6785,31 @@
                   <strong>21-Second Key-Recovery Research (December 2026):</strong> Researchers from
                   Google Quantum AI and KTH published a theoretical study estimating that 13
                   networked quantum computers could reduce Bitcoin private-key recovery time to
-                  roughly 21 seconds—fast enough to intercept transactions before they even confirm.
+                  roughly 21 seconds—fast enough to intercept transactions before they even confirm
+                  (<a
+                    class="wp-inline-link"
+                    href="https://arxiv.org/abs/2612.13694"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >arXiv paper ↗</a>,
+                  <a
+                    class="wp-inline-link"
+                    href="https://thequantuminsider.com/2026/12/09/quantum-computing-study-cuts-bitcoin-key-recovery-estimate-to-21-seconds/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >The Quantum Insider ↗</a>).
                 </li>
                 <li>
                   <strong>The $30 Billion Flight to Safety (December 2026):</strong> Following the
                   NSA advisory, Chainalysis reported that Bitcoin holders moved more than $30
                   billion out of quantum-vulnerable addresses in a single week, including nearly $1
-                  billion in dormant coins untouched for over a decade.
+                  billion in dormant coins untouched for over a decade
+                  (<a
+                    class="wp-inline-link"
+                    href="https://en.bloomingbit.io/feed/news/126474"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >source ↗</a>).
                 </li>
               </ul>
               <p class="wp-para">
@@ -5234,9 +6863,16 @@
               <ul class="wp-list">
                 <li>
                   <strong>NIST-Standardized Cryptography:</strong> Bitqoin runs on the Quantum
-                  Resistant Ledger (QRL) Mainnet, secured by XMSS (eXtended Merkle Signature Scheme,
-                  SHA2-256)—formally approved by NIST SP 800-208 and IETF RFC 8391. Every outgoing
-                  transaction burns a single-use cryptographic stamp.
+                  Resistant Ledger (QRL) Mainnet, secured by XMSS (eXtended Merkle Signature Scheme)
+                  using NIST SP 800-208 and IETF RFC 8391–approved post-quantum hash
+                  functions—<span class="inline-code">SHAKE_128</span>,
+                  <span class="inline-code">SHAKE_256</span>, and
+                  <span class="inline-code">SHA2-256</span>. The Web Wallet
+                  (<span class="inline-code">wallet.bitqoin.cc</span>) defaults to
+                  <span class="inline-code">SHAKE_128</span> and the Offline Wallet Generator
+                  defaults to <span class="inline-code">SHAKE_256</span>, while users can choose
+                  any of the three when creating a new wallet. Every outgoing transaction burns a
+                  single-use cryptographic stamp.
                 </li>
                 <li>
                   <strong>Zero Smart-Contract Attack Surface:</strong> BTQ is minted natively at the
@@ -5271,7 +6907,9 @@
                   </tr>
                   <tr>
                     <th scope="row">Cryptography</th>
-                    <td>NIST SP 800-208 / IETF RFC 8391 XMSS (SHA2-256)</td>
+                    <td>
+                      NIST SP 800-208 / IETF RFC 8391 XMSS (SHAKE_128, SHAKE_256, SHA2-256)
+                    </td>
                   </tr>
                   <tr>
                     <th scope="row">Max Supply</th>
@@ -5301,7 +6939,23 @@
 
             <article class="wp-section">
               <h3 class="wp-section-title">
-                <span class="wp-section-num">5.</span> Transparency &amp; Disclosures
+                <span class="wp-section-num">5.</span> Future Protocol Evolution (QRL 2.0)
+              </h3>
+              <p class="wp-para">
+                Bitqoin (BTQ) is issued natively on QRL 1.x Mainnet using NIST SP 800-208 XMSS
+                signatures, with no smart contracts. QRL 2.0 (Project Zond) is currently in public
+                testnet development with no confirmed mainnet launch date. Once QRL 2.0 Mainnet
+                launches and completes independent security audits, the Bitqoin project intends to
+                evaluate and support an optional 1:1 migration path for existing BTQ holders. Any
+                future migration remains strictly optional and subject to technical feasibility,
+                security reviews, and QRL&#39;s final mainnet specifications, with no guaranteed
+                timeline or legal obligation.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">
+                <span class="wp-section-num">6.</span> Transparency &amp; Disclosures
               </h3>
               <ul class="wp-list">
                 <li>
@@ -5325,6 +6979,23 @@
               </ul>
             </article>
           </div>
+
+          <nav class="doc-reader-nav" aria-label="Article Navigation">
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+            >
+              ← Back to Docs
+            </button>
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="var v=this.closest('.view');if(v)v.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});"
+            >
+              ↑ Back to Top
+            </button>
+          </nav>
         </section>
 
         <!-- Doc View: NIST SP 800-208 XMSS Architecture (Hidden Initially) -->
@@ -5349,11 +7020,27 @@
               <h3 class="wp-section-title">Why Hash-Based Signatures</h3>
               <p class="wp-para">
                 Legacy blockchains rely on elliptic curves (ECDSA), which Shor’s Algorithm can
-                break. Bitqoin runs on XMSS (eXtended Merkle Signature Scheme) using
-                <span class="inline-code">SHA2-256</span>—a stateful, hash-based signature system
-                approved by the U.S. National Institute of Standards and Technology (NIST SP
-                800-208) and IETF RFC 8391. Its security depends only on the collision resistance of
-                cryptographic hashing, not math problems vulnerable to quantum computers.
+                break. Bitqoin wallets run on XMSS (eXtended Merkle Signature Scheme) using NIST SP
+                800-208–approved hash functions—specifically
+                <span class="inline-code">SHAKE_128</span>,
+                <span class="inline-code">SHAKE_256</span>, and
+                <span class="inline-code">SHA2-256</span>—all of which provide post-quantum
+                cryptographic security under NIST SP 800-208 and IETF RFC 8391. Their security
+                depends only on the collision resistance of cryptographic hashing, not math problems
+                vulnerable to quantum computers.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">Supported Hash Functions &amp; Wallet Defaults</h3>
+              <p class="wp-para">
+                All three supported XMSS hash functions (<span class="inline-code">SHAKE_128</span>,
+                <span class="inline-code">SHAKE_256</span>, and
+                <span class="inline-code">SHA2-256</span>) deliver post-quantum security. The Web
+                Wallet (<span class="inline-code">wallet.bitqoin.cc</span>) defaults to
+                <span class="inline-code">SHAKE_128</span> and the Offline Wallet Generator defaults
+                to <span class="inline-code">SHAKE_256</span>, while users can choose any of the
+                three supported hash functions when creating a new wallet.
               </p>
             </article>
 
@@ -5376,6 +7063,23 @@
               </p>
             </article>
           </div>
+
+          <nav class="doc-reader-nav" aria-label="Article Navigation">
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+            >
+              ← Back to Docs
+            </button>
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="var v=this.closest('.view');if(v)v.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});"
+            >
+              ↑ Back to Top
+            </button>
+          </nav>
         </section>
 
         <!-- Doc View: Air-Gapped Cold Signing Guide (Hidden Initially) -->
@@ -5437,6 +7141,23 @@
               </p>
             </article>
           </div>
+
+          <nav class="doc-reader-nav" aria-label="Article Navigation">
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+            >
+              ← Back to Docs
+            </button>
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="var v=this.closest('.view');if(v)v.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});"
+            >
+              ↑ Back to Top
+            </button>
+          </nav>
         </section>
 
         <!-- Doc View: For Beginners: Self-Custody & Safety (Hidden Initially) -->
@@ -5514,6 +7235,23 @@
               </p>
             </article>
           </div>
+
+          <nav class="doc-reader-nav" aria-label="Article Navigation">
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+            >
+              ← Back to Docs
+            </button>
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="var v=this.closest('.view');if(v)v.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});"
+            >
+              ↑ Back to Top
+            </button>
+          </nav>
         </section>
 
         <!-- Doc View: Risk & Legal Disclosures (Hidden Initially) -->
@@ -5584,6 +7322,23 @@
               </p>
             </article>
           </div>
+
+          <nav class="doc-reader-nav" aria-label="Article Navigation">
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="showView('view-docs');var d=document.getElementById('view-docs');if(d)d.scrollTop=0;"
+            >
+              ← Back to Docs
+            </button>
+            <button
+              type="button"
+              class="doc-reader-nav-btn"
+              onclick="var v=this.closest('.view');if(v)v.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});"
+            >
+              ↑ Back to Top
+            </button>
+          </nav>
         </section>
 
         <!-- Curated Industry View: Quantum Threat News (Hidden Initially) -->
@@ -5598,7 +7353,7 @@
             class="view-back-link"
             onclick="showView('view-home')"
           >
-            ← Back
+            ← Home
           </button>
 
           <h2 class="view-heading">Quantum Threat News</h2>
@@ -5690,6 +7445,25 @@
               </a>
             </li>
           </ul>
+
+          <nav class="subpage-nav" aria-label="Page Navigation">
+            <button
+              type="button"
+              class="subpage-nav-btn"
+              onclick="showView('view-token')"
+            >
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← Token</span>
+            </button>
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-about')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">About →</span>
+            </button>
+          </nav>
         </section>
 
         <!-- Contact Form View: Contact Us (Hidden Initially) -->
@@ -5705,7 +7479,7 @@
               class="view-back-link"
               onclick="showView('view-home')"
             >
-              ← Back
+              ← Home
             </button>
 
             <h2 class="view-heading">Contact Us</h2>
@@ -5802,47 +7576,143 @@
               </button>
             </div>
           </div>
+
+          <nav class="subpage-nav" aria-label="Page Navigation">
+            <button
+              type="button"
+              class="subpage-nav-btn"
+              onclick="showView('view-about')"
+            >
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← About</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- About View: About Bitqoin (BTQ) (Hidden Initially) -->
+        <section
+          id="view-about"
+          class="view view--doc view--narrow"
+          aria-hidden="true"
+          aria-label="About Bitqoin (BTQ)"
+        >
+          <button
+            type="button"
+            class="view-back-link"
+            onclick="showView('view-home')"
+          >
+            ← Home
+          </button>
+
+          <h2 class="view-heading">About Bitqoin (BTQ)</h2>
+
+          <p class="wp-subtitle">
+            Bitqoin (BTQ) is a decentralized, experimental, open-source project exploring
+            post-quantum digital scarcity and accessible quantum-resistant self-custody.
+          </p>
+
+          <div class="wp-body">
+            <article class="wp-section">
+              <h3 class="wp-section-title">Independent &amp; Community-Driven</h3>
+              <p class="wp-para">
+                Bitqoin is an independent initiative built on top of the Quantum Resistant Ledger
+                (QRL) Mainnet. It is not affiliated with, endorsed by, or operated by the QRL
+                Foundation.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">100% Open-Source &amp; Non-Custodial</h3>
+              <p class="wp-para">
+                Both the Bitqoin Web Wallet and Offline Wallet Generator are MIT open-source and
+                run entirely client-side in your browser. Private keys and mnemonic phrases are
+                generated locally on your device and never transmitted to any server. No
+                one—including the project&#39;s contributors—can access, freeze, or recover your
+                wallet.
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">Fixed, Verifiable Supply</h3>
+              <p class="wp-para">
+                Bitqoin (BTQ) has a hard-capped supply of 21,000,000 BTQ, minted once at QRL
+                Mainnet Genesis Block #4,461,209. No additional BTQ can ever be created, and all
+                balances and transfers can be independently verified on-chain via the Bitqoin
+                Explorer (<a
+                  class="wp-inline-link"
+                  href="https://explorer.bitqoin.cc"
+                >https://explorer.bitqoin.cc</a>).
+              </p>
+            </article>
+
+            <article class="wp-section">
+              <h3 class="wp-section-title">Experimental Software Notice</h3>
+              <p class="wp-para">
+                Bitqoin is experimental software provided &quot;as is&quot; under the MIT License
+                for educational and post-quantum research purposes. Always back up your hexseed or
+                mnemonic phrase offline, test with small amounts first, and never risk more than
+                you are willing to lose.
+              </p>
+            </article>
+          </div>
+
+          <nav class="subpage-nav" aria-label="Page Navigation">
+            <button
+              type="button"
+              class="subpage-nav-btn"
+              onclick="showView('view-news')"
+            >
+              <span class="subpage-nav-label">Previous</span>
+              <span class="subpage-nav-title">← News</span>
+            </button>
+            <button
+              type="button"
+              class="subpage-nav-btn subpage-nav-btn--next"
+              onclick="showView('view-contact')"
+            >
+              <span class="subpage-nav-label">Next</span>
+              <span class="subpage-nav-title">Contact →</span>
+            </button>
+          </nav>
         </section>
       </main>
 
       <!-- 3A. Mobile Bottom Navigation Dock (max-width: 767px) -->
       <nav class="mobile-tab-bar" aria-label="Primary Navigation">
-        <button
-          type="button"
-          class="mobile-tab active"
-          data-target="view-home"
-          aria-current="page"
+        <a
+          class="mobile-tab"
+          href="https://wallet.bitqoin.cc"
         >
           <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" />
             <path d="M9.25 12.25 11.2 14.2l3.8-4.2" />
           </svg>
           <span class="mobile-tab-label">Wallet</span>
-        </button>
+        </a>
+
+        <a
+          class="mobile-tab"
+          href="https://explorer.bitqoin.cc"
+        >
+          <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.65" y1="16.65" x2="21" y2="21" />
+          </svg>
+          <span class="mobile-tab-label">Explorer</span>
+        </a>
 
         <button
           type="button"
           class="mobile-tab"
-          data-target="view-why"
+          data-target="view-docs"
         >
           <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="2.2" />
-            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" />
-            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" />
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <line x1="8.5" y1="7" x2="15.5" y2="7" />
+            <line x1="8.5" y1="11" x2="14" y2="11" />
           </svg>
-          <span class="mobile-tab-label">Security</span>
-        </button>
-
-        <button
-          type="button"
-          class="mobile-tab"
-          data-target="view-how"
-        >
-          <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" />
-          </svg>
-          <span class="mobile-tab-label">Info</span>
+          <span class="mobile-tab-label">Docs</span>
         </button>
 
         <button
@@ -5851,117 +7721,81 @@
           data-target="view-faq"
         >
           <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M9.5 9.25a2.6 2.6 0 0 1 5.05.85c0 1.65-2.55 2.15-2.55 3.65" />
-            <circle cx="12" cy="17.1" r="0.6" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="12" r="9.25" />
+            <path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" />
+            <circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" />
           </svg>
           <span class="mobile-tab-label">FAQ</span>
-        </button>
-
-        <button
-          type="button"
-          class="mobile-tab"
-          data-target="view-token"
-        >
-          <svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <polygon points="12 3 20 9.5 12 21 4 9.5 12 3" />
-            <path d="M4 9.5h16" />
-            <path d="M12 3 8.5 9.5 12 21l3.5-11.5L12 3" />
-          </svg>
-          <span class="mobile-tab-label">BTQ</span>
         </button>
       </nav>
 
       <!-- 3B. Minimal Desktop Footer (min-width: 768px) -->
       <footer class="desktop-footer" aria-label="Verification and Navigation">
         <div class="desktop-footer-inner">
-          <p class="footer-kicker">Proof of Quantum Resistance</p>
-
-          <a
-            class="footer-github-link"
-            href="https://github.com/bitqoin-cc"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-          >
-            <svg class="footer-github-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-              />
-            </svg>
-          </a>
-
-          <!-- Row 1: External Verification Links & Docs -->
-          <div class="footer-row" role="list">
-            <a
-              class="footer-ext-link"
-              href="https://csrc.nist.gov/pubs/sp/800/208/final"
-              target="_blank"
-              rel="noopener noreferrer"
-              role="listitem"
-            >
-              NIST SP 800-208
-            </a>
-            <a
-              class="footer-ext-link"
-              href="https://datatracker.ietf.org/doc/html/rfc8391"
-              target="_blank"
-              rel="noopener noreferrer"
-              role="listitem"
-            >
-              IETF RFC 8391
-            </a>
-            <a
-              class="footer-ext-link"
-              href="https://github.com/theQRL/audits"
-              target="_blank"
-              rel="noopener noreferrer"
-              role="listitem"
-            >
-              Protocol Audits
-            </a>
-            <button
-              type="button"
-              class="footer-ext-link footer-ext-link--btn"
-              data-target="view-docs"
-              role="listitem"
-            >
-              Docs
-            </button>
-          </div>
-
-          <!-- Row 2: In-Page Navigation Links -->
+          <!-- In-Page Navigation Links -->
           <nav class="footer-row footer-row--nav" aria-label="In-Page Navigation">
-            <button type="button" class="desktop-nav-link" data-target="view-why">
-              Why Quantum-Safe
+            <button type="button" class="desktop-nav-link" data-target="view-token">
+              BTQ
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <button type="button" class="desktop-nav-link" data-target="view-how">
-              How It Works
+            <button type="button" class="desktop-nav-link" data-target="view-docs">
+              Docs
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
             <button type="button" class="desktop-nav-link" data-target="view-faq">
               FAQ
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <button type="button" class="desktop-nav-link" data-target="view-token">
-              Bitqoin (BTQ)
-            </button>
-            <span class="footer-sep" aria-hidden="true">·</span>
             <button type="button" class="desktop-nav-link" data-target="view-news">
               News
+            </button>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <button type="button" class="desktop-nav-link" data-target="view-about">
+              About
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
             <button type="button" class="desktop-nav-link" data-target="view-contact">
               Contact
             </button>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a
+              class="footer-github-link footer-github-link--inline"
+              href="https://github.com/bitqoin-cc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <svg class="footer-github-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+            </a>
           </nav>
+
+          <!-- Official Token ID Row -->
+          <div class="footer-token-row" aria-label="Official Bitqoin Token ID">
+            <span class="footer-token-label">Asset ID</span>
+            <a
+              class="footer-token-id"
+              href="https://explorer.bitqoin.cc"
+              title="View BTQ Token on Bitqoin Explorer"
+            >359d31…bf7640</a>
+            <button
+              type="button"
+              class="btq-copy-btn footer-token-copy"
+              data-copy-value="359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640"
+              aria-label="Copy full Bitqoin Token ID"
+            >
+              Copy
+            </button>
+          </div>
 
           <!-- Tiny Bottom Security Notice -->
           <p class="footer-notice">
-            Real Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (addresses
-            always start with <code>Q</code>).
+            Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid
+            addresses start with <code>Q</code>).
           </p>
         </div>
       </footer>
@@ -5993,14 +7827,19 @@
         }
 
         // Keep Wallet tab highlighted during post-wallet handoff, BTQ tab during checkout,
-        // and Info tab when reading Docs, News, or Contact on mobile
+        // and Docs tab when reading Docs or individual Docs articles on mobile
         var activeTabTarget =
           viewId === "view-post-wallet"
             ? "view-home"
             : viewId === "view-btq"
               ? "view-token"
-              : viewId === "view-docs" || viewId === "view-news" || viewId === "view-contact"
-                ? "view-how"
+              : viewId === "view-docs" ||
+                  viewId === "view-whitepaper" ||
+                  viewId === "view-doc-xmss" ||
+                  viewId === "view-doc-airgap" ||
+                  viewId === "view-doc-beginners" ||
+                  viewId === "view-doc-disclosures"
+                ? "view-docs"
                 : viewId;
 
         // Sync active state on mobile bottom tabs
@@ -6070,7 +7909,9 @@
 
         var vaultEmblemBtn = document.getElementById("btn-vault-emblem");
         if (vaultEmblemBtn) {
-          vaultEmblemBtn.addEventListener("click", handleGetWalletClick);
+          vaultEmblemBtn.addEventListener("click", function () {
+            showView("view-docs");
+          });
         }
 
         // Wire FAQ Accordion (smooth expand/collapse)
@@ -9087,10 +10928,23 @@
           });
         })();
 
-        // Hash routing: automatically open #view-btq when URL ends with #btq
+        // Hash routing: automatically open #view-btq for #btq and #view-token for #token
         function routeFromHash() {
-          if (window.location.hash && window.location.hash.toLowerCase() === "#btq") {
-            showView("view-btq");
+          var hash = window.location.hash ? window.location.hash.toLowerCase() : "";
+          var hashMap = {
+            "#btq": "view-btq",
+            "#token": "view-token",
+            "#docs": "view-docs",
+            "#faq": "view-faq",
+            "#news": "view-news",
+            "#about": "view-about",
+            "#contact": "view-contact",
+            "#why": "view-why",
+            "#how": "view-how",
+            "#whitepaper": "view-whitepaper"
+          };
+          if (hashMap[hash]) {
+            showView(hashMap[hash]);
             return true;
           }
           return false;
@@ -9375,6 +11229,21 @@
           metalness: 0.1,
         });
 
+        const wheelSpokeCyanMat = new THREE.MeshLambertMaterial({
+          color: 0x00e8ff,
+          emissive: 0x00c8e8,
+          emissiveIntensity: 0.65,
+          toneMapped: false,
+        });
+
+        const wheelSpokeGlowMat = new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.28,
+          depthWrite: false,
+          toneMapped: false,
+        });
+
         // Root group centered cleanly for wide 3D mouse-tracking tilt across all 6 faces
         const vaultRoot = new THREE.Group();
         vaultRoot.rotation.order = "YXZ";
@@ -9442,13 +11311,14 @@
         const faceInnerWellGeo = new THREE.CylinderGeometry(0.385, 0.385, 0.022, 48);
         faceInnerWellGeo.rotateX(Math.PI / 2);
 
-        const wheelHubGeo = new THREE.CylinderGeometry(0.115, 0.132, 0.105, 24);
+        const wheelHubGeo = new THREE.CylinderGeometry(0.125, 0.145, 0.112, 24);
         wheelHubGeo.rotateX(Math.PI / 2);
-        const wheelCoreGeo = new THREE.CylinderGeometry(0.052, 0.052, 0.122, 18);
+        const wheelCoreGeo = new THREE.CylinderGeometry(0.056, 0.056, 0.128, 18);
         wheelCoreGeo.rotateX(Math.PI / 2);
-        const wheelRimGeo = new THREE.TorusGeometry(0.305, 0.035, 16, 48);
-        const wheelSpokeGeo = new THREE.CylinderGeometry(0.032, 0.036, 0.31, 16);
-        const wheelGripGeo = new THREE.CylinderGeometry(0.027, 0.022, 0.105, 14);
+        const wheelRimGeo = new THREE.TorusGeometry(0.54, 0.042, 16, 48);
+        const wheelSpokeGeo = new THREE.CylinderGeometry(0.036, 0.042, 0.62, 16);
+        const wheelSpokeGlowGeo = new THREE.CylinderGeometry(0.056, 0.062, 0.64, 14);
+        const wheelGripGeo = new THREE.CylinderGeometry(0.031, 0.026, 0.118, 14);
         wheelGripGeo.rotateX(Math.PI / 2);
 
         function buildVaultFaceAssembly() {
@@ -9526,12 +11396,16 @@
             const spokeHolder = new THREE.Group();
             spokeHolder.rotation.z = angle;
 
-            const spoke = new THREE.Mesh(wheelSpokeGeo, wheelSilverMat);
-            spoke.position.set(0, 0.155, 0.022);
+            const spoke = new THREE.Mesh(wheelSpokeGeo, wheelSpokeCyanMat);
+            spoke.position.set(0, 0.31, 0.022);
             spokeHolder.add(spoke);
 
+            const spokeGlow = new THREE.Mesh(wheelSpokeGlowGeo, wheelSpokeGlowMat);
+            spokeGlow.position.set(0, 0.31, 0.022);
+            spokeHolder.add(spokeGlow);
+
             const grip = new THREE.Mesh(wheelGripGeo, wheelSilverMat);
-            grip.position.set(0, 0.305, 0.068);
+            grip.position.set(0, 0.54, 0.072);
             spokeHolder.add(grip);
 
             wheelGroup.add(spokeHolder);
@@ -9727,5 +11601,74 @@
         syncLoopState();
       })();
     </script>
+    <script>
+(function () {
+  var STORAGE_KEY = 'btq_saved_address';
+  var ADDR_RE = /^Q[0-9a-fA-F]{78}$/;
+
+  function getSavedAddress() {
+    try {
+      var v = localStorage.getItem(STORAGE_KEY);
+      return v && ADDR_RE.test(v.trim()) ? v.trim() : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveAddress(addr) {
+    if (!addr || !ADDR_RE.test(addr.trim())) return null;
+    var clean = addr.trim();
+    try { localStorage.setItem(STORAGE_KEY, clean); } catch (e) {}
+    return clean;
+  }
+
+  function findAddressInput() {
+    return (
+      document.getElementById('btq-qrl-address') ||
+      document.querySelector('input[name*="address" i], input[id*="address" i], input[placeholder*="Q0" i], input[placeholder*="BTQ" i], input[placeholder*="QRL" i]')
+    );
+  }
+
+  function applyAddress(addr, input) {
+    if (!addr || !input) return;
+    input.value = addr;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function renderQuickFillButton(input, addr) {
+    if (!input || !addr || document.getElementById('btqUseSavedWalletBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btqUseSavedWalletBtn';
+    btn.textContent = 'Use Saved Wallet (' + addr.slice(0, 7) + '…' + addr.slice(-5) + ')';
+    btn.style.cssText = 'margin-top:8px;padding:6px 10px;font-size:12px;cursor:pointer;border-radius:6px;border:1px solid rgba(0,240,255,0.45);background:rgba(0,240,255,0.08);color:#00f0ff;';
+    btn.addEventListener('click', function () {
+      applyAddress(addr, input);
+    });
+    input.insertAdjacentElement('afterend', btn);
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    var params = new URLSearchParams(window.location.search);
+    var fromUrl = saveAddress(params.get('address'));
+    if (fromUrl && window.history && window.history.replaceState) {
+      params.delete('address');
+      var nextQs = params.toString();
+      var cleanUrl = window.location.pathname + (nextQs ? '?' + nextQs : '') + window.location.hash;
+      window.history.replaceState({}, '', cleanUrl);
+    }
+
+    var saved = fromUrl || getSavedAddress();
+    var input = findAddressInput();
+    if (!saved || !input) return;
+
+    if (fromUrl || !input.value.trim()) {
+      applyAddress(saved, input);
+    }
+    renderQuickFillButton(input, saved);
+  });
+})();
+</script>
   </body>
 </html>
